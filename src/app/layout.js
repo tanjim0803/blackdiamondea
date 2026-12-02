@@ -41,11 +41,12 @@ export default function RootLayout({ children }) {
       className={`${jakarta.variable} ${jetbrains.variable}`}
     >
       <body
+        suppressHydrationWarning
         style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-        className={`antialiased transition-colors duration-300 selection:bg-amber-400 selection:text-black ${
+        className={`antialiased transition-colors duration-300 selection:bg-sky-500 selection:text-white dark:selection:bg-amber-400 dark:selection:text-black ${
           isResellerRoute
             ? ""
-            : "bg-[#FAF7F0] text-zinc-900 dark:bg-[#050507] dark:text-white"
+            : "bg-white text-slate-900 dark:bg-[#050507] dark:text-white"
         }`}
       >
         <ThemeProvider
@@ -55,9 +56,9 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           {!isResellerRoute && (
-            <header className="sticky top-0 z-50">
+            <div className="sticky top-0 z-50">
               <Header />
-            </header>
+            </div>
           )}
 
           <main className={isResellerRoute ? "min-h-screen" : "min-h-[70vh]"}>

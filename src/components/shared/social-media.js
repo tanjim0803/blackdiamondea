@@ -79,7 +79,7 @@ export default function SocialMedia() {
           rel="noopener noreferrer"
           aria-label={item.name}
           title={item.name}
-          className="group w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-amber-500/10 hover:bg-gradient-to-br hover:from-amber-300 hover:via-amber-400 hover:to-yellow-600 text-zinc-800 dark:text-amber-300 hover:text-black border border-amber-500/40 hover:border-amber-300 shadow-sm hover:shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:-translate-y-0.5 transition-all duration-300"
+          className="group w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 hover:border-sky-600 shadow-sm hover:shadow-[0_6px_18px_rgba(2,132,199,0.28)] dark:bg-amber-500/10 dark:hover:bg-amber-400 dark:text-amber-300 dark:hover:text-black dark:border-amber-500/40 dark:hover:border-amber-300 dark:hover:shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:-translate-y-0.5 transition-all duration-300"
         >
           <span className="transition-transform duration-300 group-hover:scale-110">
             {item.icon}

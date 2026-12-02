@@ -8,7 +8,6 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      // window.innerHeight / 4 calculates exactly 25vh
       if (window.scrollY > window.innerHeight / 4) {
         setIsVisible(true);
       } else {
@@ -17,8 +16,6 @@ export default function ScrollToTop() {
     };
 
     window.addEventListener("scroll", toggleVisibility);
-
-    // Clean up the event listener on component unmount
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -32,14 +29,47 @@ export default function ScrollToTop() {
   if (!isVisible) return null;
 
   return (
-    <button
-      type="button"
-      onClick={scrollToTop}
-      aria-label="Scroll to top"
-      title="Back to Top"
-      className="group fixed bottom-36 right-5 z-50 w-11 h-11 rounded-full flex items-center justify-center bg-white/95 dark:bg-[#0B0B10]/95 hover:bg-gradient-to-br hover:from-amber-300 hover:via-amber-400 hover:to-yellow-600 backdrop-blur-xl text-zinc-900 dark:text-amber-300 hover:text-black border border-amber-500/45 hover:border-amber-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_24px_rgba(245,158,11,0.55)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
-    >
-      <ArrowUp className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:-translate-y-0.5" />
-    </button>
+    <>
+      <style jsx>{`
+        .bd-scroll-top-btn {
+          background: rgba(255, 255, 255, 0.96);
+          color: #0284c7;
+          border: 2px solid rgba(2, 132, 199, 0.55);
+          box-shadow: 0 6px 22px rgba(2, 132, 199, 0.22);
+          transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bd-scroll-top-btn:hover {
+          background: linear-gradient(135deg, #0ea5e9, #0284c7, #2563eb);
+          color: #ffffff;
+          border-color: #38bdf8;
+          box-shadow: 0 10px 28px rgba(2, 132, 199, 0.55);
+          transform: translateY(-4px);
+        }
+
+        :global(.dark) .bd-scroll-top-btn {
+          background: rgba(11, 11, 16, 0.95);
+          color: #fcd34d;
+          border: 2px solid rgba(251, 191, 36, 0.6);
+          box-shadow: 0 6px 25px rgba(0, 0, 0, 0.75);
+        }
+        :global(.dark) .bd-scroll-top-btn:hover {
+          background: linear-gradient(135deg, #fcd34d, #f59e0b, #d97706);
+          color: #000000;
+          border-color: #fde68a;
+          box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+          transform: translateY(-4px);
+        }
+      `}</style>
+
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        title="Back to Top"
+        className="bd-scroll-top-btn group fixed bottom-36 right-5 z-50 w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-xl cursor-pointer"
+      >
+        <ArrowUp className="w-5 h-5 stroke-[2.75] transition-transform duration-300 group-hover:-translate-y-0.5" />
+      </button>
+    </>
   );
 }
