@@ -69,125 +69,6 @@ export const Header = () => {
 
   return (
     <>
-      {/* Dual Theme CSS for Google Translate & Theme Dropdown */}
-      <style jsx global>{`
-        /* Light Mode (Snow White + Ocean Cyan/Blue) Utility Controls */
-        .luxury-utility-controls .goog-te-gadget,
-        .luxury-utility-controls .goog-te-gadget span {
-          color: #0f172a !important;
-        }
-        .luxury-utility-controls .goog-te-combo {
-          background-color: #ffffff !important;
-          color: #0f172a !important;
-          border: 1px solid #cbd5e1 !important;
-          border-radius: 8px !important;
-          padding: 5px 10px !important;
-          font-size: 13px !important;
-          font-weight: 600 !important;
-          outline: none !important;
-          cursor: pointer !important;
-          transition: all 0.25s ease !important;
-        }
-        .luxury-utility-controls .goog-te-combo:hover {
-          border-color: #0284c7 !important;
-        }
-        .luxury-utility-controls button {
-          background: #f8fafc !important;
-          border: 1px solid #cbd5e1 !important;
-          color: #0f172a !important;
-          border-radius: 8px !important;
-          transition: all 0.25s ease !important;
-        }
-        .luxury-utility-controls button:hover {
-          background: #f0f9ff !important;
-          border-color: #0284c7 !important;
-          color: #0284c7 !important;
-        }
-
-        /* Dark Mode (Obsidian Black & Gold) Utility Controls */
-        .dark .luxury-utility-controls .goog-te-gadget,
-        .dark .luxury-utility-controls .goog-te-gadget span,
-        .dark .luxury-utility-controls select,
-        .dark .luxury-utility-controls button,
-        .dark .luxury-utility-controls svg {
-          color: #fde68a !important;
-          fill: #fde68a !important;
-        }
-        .dark .luxury-utility-controls .goog-te-combo {
-          background-color: #12100b !important;
-          color: #ffffff !important;
-          border: 1px solid rgba(245, 158, 11, 0.55) !important;
-          box-shadow: 0 0 15px rgba(245, 158, 11, 0.18) !important;
-        }
-        .dark .luxury-utility-controls .goog-te-combo:hover {
-          border-color: #fbbf24 !important;
-          box-shadow: 0 0 22px rgba(251, 191, 36, 0.45) !important;
-        }
-        .dark .luxury-utility-controls .goog-te-combo option {
-          background-color: #09090b !important;
-          color: #ffffff !important;
-        }
-        .dark .luxury-utility-controls button {
-          background: rgba(245, 158, 11, 0.1) !important;
-          border: 1px solid rgba(245, 158, 11, 0.45) !important;
-          color: #fde68a !important;
-        }
-        .dark .luxury-utility-controls button:hover {
-          background: rgba(245, 158, 11, 0.22) !important;
-          border-color: #fbbf24 !important;
-          box-shadow: 0 0 20px rgba(251, 191, 36, 0.45) !important;
-        }
-
-        /* Light Mode Theme Dropdown Menu */
-        [data-radix-popper-content-wrapper] [role="menu"] {
-          background-color: #ffffff !important;
-          border: 1px solid #e2e8f0 !important;
-          border-radius: 14px !important;
-          padding: 6px !important;
-          box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12) !important;
-        }
-        [data-radix-popper-content-wrapper] [role="menuitem"] {
-          color: #0f172a !important;
-          font-weight: 600 !important;
-          font-size: 13.5px !important;
-          border-radius: 9px !important;
-          padding: 8px 12px !important;
-          cursor: pointer !important;
-        }
-        [data-radix-popper-content-wrapper] [role="menuitem"]:hover,
-        [data-radix-popper-content-wrapper] [role="menuitem"][data-highlighted] {
-          background: #f0f9ff !important;
-          color: #0284c7 !important;
-        }
-
-        /* Dark Mode Theme Dropdown Menu */
-        .dark [data-radix-popper-content-wrapper] [role="menu"] {
-          background-color: #0d0b08 !important;
-          border: 1px solid rgba(251, 191, 36, 0.45) !important;
-          box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92),
-            0 0 25px rgba(245, 158, 11, 0.2) !important;
-          backdrop-filter: blur(20px) !important;
-        }
-        .dark [data-radix-popper-content-wrapper] [role="menuitem"] {
-          color: #ffffff !important;
-        }
-        .dark [data-radix-popper-content-wrapper] [role="menuitem"]:hover,
-        .dark
-          [data-radix-popper-content-wrapper]
-          [role="menuitem"][data-highlighted] {
-          background: linear-gradient(
-            90deg,
-            rgba(245, 158, 11, 0.28),
-            rgba(217, 119, 6, 0.18)
-          ) !important;
-          color: #fde68a !important;
-          box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45) !important;
-        }
-        .dark [data-radix-popper-content-wrapper] [role="menuitem"] svg {
-          color: #fbbf24 !important;
-        }
-      `}</style>
-
       <div className="relative w-full">
         <FreeOfferPopup
           isOpen={isFreePopupOpen}
@@ -213,21 +94,31 @@ export const Header = () => {
           />
 
           {/* Top Brand & Utility Bar */}
-          <div className="relative bg-white dark:bg-gradient-to-r dark:from-[#060608] dark:via-[#120E06] dark:to-[#060608] backdrop-blur-2xl py-2.5 lg:py-3.5 border-b border-slate-200/80 dark:border-amber-500/25 transition-colors duration-300">
+          <div className="relative bg-white/95 dark:bg-gradient-to-r dark:from-[#060608] dark:via-[#120E06] dark:to-[#060608] backdrop-blur-2xl py-2.5 lg:py-3.5 border-b border-slate-200/80 dark:border-amber-500/25 transition-colors duration-300">
             <div className="hidden dark:block absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent pointer-events-none" />
 
             <div className="container relative z-30 my-0 mx-auto px-4 flex justify-between items-center gap-4">
-              <div className="w-32 md:w-48 transition-transform duration-300 hover:scale-[1.03]">
-                <Link href="/" className="flex items-center">
+              {/* Dual-Theme Enhanced Logo Frame */}
+              <Link
+                href="/"
+                aria-label="Black Diamond Special EA Home"
+                className="group relative inline-flex items-center px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 dark:from-[#0E0C08] dark:via-[#161108] dark:to-[#0E0C08] border border-sky-300/70 hover:border-sky-400 dark:border-amber-500/35 dark:hover:border-amber-400/80 shadow-[0_6px_20px_rgba(2,132,199,0.2)] hover:shadow-[0_8px_26px_rgba(2,132,199,0.38)] dark:shadow-[0_0_22px_rgba(245,158,11,0.16)] dark:hover:shadow-[0_0_30px_rgba(251,191,36,0.38)] transition-all duration-300 hover:scale-[1.02] overflow-hidden"
+              >
+                {/* Top Edge Accent Shine */}
+                <span className="pointer-events-none absolute inset-x-3 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400 to-transparent dark:via-amber-400 opacity-85" />
+
+                {/* Logo Image */}
+                <div className="relative w-28 sm:w-36 md:w-44 flex items-center">
                   <Image
                     src={Logo}
                     alt="BlackDiamond Logo"
                     priority
-                    className="dark:drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+                    className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] drop-shadow-[0_2px_8px_rgba(2,132,199,0.25)] dark:drop-shadow-[0_0_14px_rgba(245,158,11,0.32)]"
                   />
-                </Link>
-              </div>
+                </div>
+              </Link>
 
+              {/* Right Utility Controls (Language & Theme Switcher) */}
               <div className="luxury-utility-controls flex items-center gap-3 sm:gap-4">
                 <div className="flex items-center font-semibold">
                   <GoogleTranslate />
