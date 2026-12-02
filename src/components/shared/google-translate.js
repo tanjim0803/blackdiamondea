@@ -99,6 +99,21 @@ export default function GoogleTranslate() {
   const btnRef = useRef(null);
   const dropdownRef = useRef(null);
   const searchInputRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpen(false);
+    }, 220);
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -156,6 +171,8 @@ export default function GoogleTranslate() {
         document.body.appendChild(script);
       }
     }
+
+    return () => clearCloseTimer();
   }, []);
 
   const filteredLanguages = useMemo(() => {
@@ -179,6 +196,7 @@ export default function GoogleTranslate() {
   };
 
   const toggleMenu = () => {
+    clearCloseTimer();
     if (!open) {
       updatePosition();
       setSearchQuery("");
@@ -222,6 +240,7 @@ export default function GoogleTranslate() {
   };
 
   const handleSelectLanguage = (langCode) => {
+    clearCloseTimer();
     setSelectedLang(langCode);
     setOpen(false);
     setSearchQuery("");
@@ -252,24 +271,30 @@ export default function GoogleTranslate() {
         aria-hidden="true"
       />
 
-      {/* Crystal-Clear World Earth / Globe Trigger Button */}
+      {/* Dual-Theme World Earth / Globe Trigger Button */}
       <button
         ref={btnRef}
         type="button"
         onClick={toggleMenu}
         onMouseMove={handleMouseMove}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onMouseEnter={() => {
+          setHovered(true);
+          clearCloseTimer();
+        }}
+        onMouseLeave={() => {
+          setHovered(false);
+          if (open) scheduleClose();
+        }}
         aria-label="Select Language"
         title="Select Language"
-        className="group relative inline-flex items-center justify-center w-8.5 h-8.5 rounded-lg overflow-hidden bg-white/95 dark:bg-[#0B0B10]/95 hover:bg-amber-50/90 dark:hover:bg-[#14120B] backdrop-blur-xl text-amber-600 dark:text-amber-300 border border-amber-500/45 hover:border-amber-300 shadow-[0_2px_10px_rgba(0,0,0,0.22)] hover:shadow-[0_0_22px_rgba(251,191,36,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition-all duration-300 cursor-pointer"
+        className="group relative inline-flex items-center justify-center w-9 h-9 rounded-lg overflow-hidden bg-white/95 hover:bg-sky-50 text-sky-600 border border-slate-200 hover:border-sky-400 shadow-[0_2px_10px_rgba(2,132,199,0.12)] hover:shadow-[0_4px_16px_rgba(2,132,199,0.28)] dark:bg-[#0B0B10]/95 dark:hover:bg-[#14120B] dark:text-amber-300 dark:border-amber-500/45 dark:hover:border-amber-300 dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)] dark:hover:shadow-[0_0_22px_rgba(251,191,36,0.6)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 dark:focus-visible:ring-amber-400 transition-all duration-300 cursor-pointer"
       >
         {/* Cursor-Tracking Hover Light Effect */}
         <span
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             opacity: hovered ? 1 : 0,
-            background: `radial-gradient(26px circle at ${spot.x}px ${spot.y}px, rgba(251, 191, 36, 0.55), transparent 75%)`,
+            background: `radial-gradient(26px circle at ${spot.x}px ${spot.y}px, rgba(56, 189, 248, 0.35), transparent 75%)`,
           }}
         />
 
@@ -280,7 +305,6 @@ export default function GoogleTranslate() {
           xmlns="http://www.w3.org/2000/svg"
           className="relative z-10 w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110"
         >
-          {/* Outer Earth Circle */}
           <circle
             cx="12"
             cy="12"
@@ -288,7 +312,6 @@ export default function GoogleTranslate() {
             stroke="currentColor"
             strokeWidth="1.9"
           />
-          {/* Continents Landmass */}
           <path
             d="M8.2 4.3C8.5 5.4 9.6 6.1 9.4 7.2C9.2 8.2 7.8 8.5 7.5 9.6C7.2 10.7 8.4 11.6 8.3 12.8C8.2 14.1 6.8 14.9 7.1 16.2C7.3 17.1 8.2 17.8 8.7 18.6"
             stroke="currentColor"
@@ -303,7 +326,6 @@ export default function GoogleTranslate() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Subtle Equator Curve */}
           <path
             d="M3.2 12.2C6.2 13.3 17.8 13.3 20.8 12.2"
             stroke="currentColor"
@@ -315,46 +337,48 @@ export default function GoogleTranslate() {
 
         {/* Active Language Mini Badge */}
         {selectedLang !== "en" && (
-          <span className="absolute -bottom-0.5 -right-0.5 z-10 px-1 rounded bg-amber-400 text-black text-[8px] font-extrabold uppercase leading-tight shadow-sm">
+          <span className="absolute -bottom-0.5 -right-0.5 z-10 px-1 rounded bg-sky-600 text-white dark:bg-amber-400 dark:text-black text-[8px] font-extrabold uppercase leading-tight shadow-sm">
             {selectedLang.slice(0, 2)}
           </span>
         )}
       </button>
 
-      {/* Portal Dropdown with Search Bar Rendered Above Everything (z-[9999]) */}
+      {/* Portal Dropdown with Auto-Close on Mouse Leave */}
       {mounted &&
         open &&
         createPortal(
           <div
             ref={dropdownRef}
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
             translate="no"
             style={{
               position: "fixed",
               top: `${menuPos.top}px`,
               right: `${menuPos.right}px`,
             }}
-            className="notranslate w-56 p-2 rounded-xl bg-white/98 dark:bg-[#0B0B10]/98 backdrop-blur-2xl border border-amber-500/50 shadow-[0_18px_48px_rgba(0,0,0,0.8),0_0_28px_rgba(245,158,11,0.3)] text-zinc-800 dark:text-zinc-200 z-[9999] overflow-hidden"
+            className="notranslate w-56 p-2 rounded-xl bg-white/98 dark:bg-[#0B0B10]/98 backdrop-blur-2xl border border-slate-200 dark:border-amber-500/50 shadow-[0_18px_48px_rgba(15,23,42,0.16)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_28px_rgba(245,158,11,0.3)] text-slate-800 dark:text-zinc-200 z-[9999] overflow-hidden"
           >
-            {/* Top Golden Shimmer Line */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/90 to-transparent" />
+            {/* Top Accent Shimmer Line */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-500/80 dark:via-amber-400/90 to-transparent" />
 
             {/* Top Search Bar */}
             <div className="relative mb-2">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-sky-600 dark:text-amber-400" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search language..."
-                className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-zinc-100/90 dark:bg-[#14120B] border border-amber-500/35 focus:border-amber-400 focus:outline-none text-xs font-medium text-zinc-900 dark:text-amber-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors"
+                className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-slate-100/90 dark:bg-[#14120B] border border-slate-200 focus:border-sky-500 dark:border-amber-500/35 dark:focus:border-amber-400 focus:outline-none text-xs font-medium text-slate-900 dark:text-amber-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-amber-400 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-600 dark:hover:text-amber-400 cursor-pointer"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -373,26 +397,26 @@ export default function GoogleTranslate() {
                       onClick={() => handleSelectLanguage(lang.code)}
                       className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer ${
                         isActive
-                          ? "bg-amber-400/20 text-amber-800 dark:text-amber-300 shadow-[inset_0_0_12px_rgba(245,158,11,0.25)]"
-                          : "hover:bg-amber-400/15 hover:text-amber-700 dark:hover:text-amber-300"
+                          ? "bg-sky-50 text-sky-700 border border-sky-200/80 dark:border-transparent dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-[inset_0_0_12px_rgba(245,158,11,0.25)]"
+                          : "hover:bg-sky-50/80 hover:text-sky-700 dark:hover:bg-amber-400/15 dark:hover:text-amber-300"
                       }`}
                     >
                       <span className="flex items-center gap-1.5 truncate">
-                        <span className="text-zinc-900 dark:text-zinc-100">
+                        <span className="text-slate-900 dark:text-zinc-100">
                           {lang.native}
                         </span>
-                        <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 truncate">
+                        <span className="text-[10px] font-medium text-slate-500 dark:text-zinc-400 truncate">
                           ({lang.label})
                         </span>
                       </span>
                       {isActive && (
-                        <Check className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-sky-600 dark:text-amber-400 shrink-0" />
                       )}
                     </button>
                   );
                 })
               ) : (
-                <div className="py-4 text-center text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <div className="py-4 text-center text-[11px] font-medium text-slate-500 dark:text-zinc-400">
                   No language found
                 </div>
               )}
