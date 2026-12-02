@@ -14,7 +14,7 @@ import {
 
 const plans = [
   {
-    name: "Essential Duo",
+    name: "BlackDiamond Essential",
     subtitle: "For Individual Live Traders",
     price: 312,
     previous_price: 410,
@@ -38,7 +38,7 @@ const plans = [
     ],
   },
   {
-    name: "Elite Challenger",
+    name: "BlackDiamond Duo",
     subtitle: "Best for Prop Firms & FTMO",
     price: 730,
     previous_price: 949,
@@ -66,7 +66,7 @@ const plans = [
     ],
   },
   {
-    name: "Ultimate Enterprise",
+    name: "BlackDiamond Ultra",
     subtitle: "Institutional & Multi-Account Desk",
     price: 2499,
     previous_price: 3250,
@@ -261,7 +261,7 @@ export default function Pricing() {
           </h1>
 
           <p className="text-xs sm:text-sm md:text-base text-zinc-700 dark:text-zinc-300 font-medium">
-            Unlock BlackDiamond Special EA V9.00 with lifetime updates,
+            Unlock BlackDiamond Special EA with lifetime updates,
             low-drawdown preset files, and 24/7 VIP support.
           </p>
 
