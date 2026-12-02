@@ -19,18 +19,18 @@
   --animate-zoom-pulse: zoomPulse 3s ease-in-out infinite;
 }
 
-/* Luxury Cream Light Mode Variables */
+/* Ultra-Clean Snow White + Soft Slate & Subtle Ocean Blue Light Mode */
 :root {
-  --background: #FAF7F0;
-  --primary: #D97706;
-  --secondary: #B45309;
-  --nav-bg: #F5EFE4;
-  --nav-text: #18181B;
-  --text-primary: #18181B;
-  --section-bg: #FFFDF9;
+  --background: #FFFFFF;
+  --primary: #0284C7;
+  --secondary: #38BDF8;
+  --nav-bg: #FFFFFF;
+  --nav-text: #0F172A;
+  --text-primary: #0F172A;
+  --section-bg: #FAFAFA;
 }
 
-/* Default Obsidian Gold & Carbon Dark Mode Variables */
+/* Default Obsidian Gold & Carbon Dark Mode Variables (Unchanged) */
 .dark {
   --background: #050507;
   --primary: #F59E0B;
@@ -82,7 +82,6 @@
     @apply text-sm md:text-base font-semibold;
   }
 
-  /* Preserve Natural Aspect Ratio for All Images */
   img,
   picture,
   video {
@@ -91,7 +90,7 @@
   }
 }
 
-/* Components - Compact & Clean Container Without Forced Vertical Gaps */
+/* Components */
 @layer components {
   .container {
     @apply mx-auto px-4 sm:px-6 max-w-7xl my-0;
@@ -109,12 +108,112 @@
 /* Utilities */
 @layer utilities {
   .gold-text-gradient {
-    @apply bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-slate-900 via-sky-700 to-cyan-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent;
   }
 
   .gold-card-surface {
-    @apply bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-xl border border-amber-500/35;
+    @apply bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-xl border border-slate-200/80 dark:border-amber-500/35;
   }
+}
+
+/* =========================================================================
+   BALANCED LIGHT MODE: 90% Pure Snow White & Neutral Slate + 10% Soft Cyan
+   (Eye-Comfort Design — Zero Harsh Blue Tint, Dark Mode Untouched)
+   ========================================================================= */
+
+/* 1. সব ব্যাকগ্রাউন্ড পিওর হোয়াইট রাখা (নীলচে ভাব দূর করে) */
+html:not(.dark),
+html:not(.dark) [class*="FAF7F0"],
+html:not(.dark) [class*="FFFDF9"],
+html:not(.dark) [class*="F5EFE4"],
+html:not(.dark) [class*="F3ECE0"],
+html:not(.dark) [class*="EFE6D5"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+
+/* 2. কার্ডের চারপাশের বর্ডার ও ডিভাইডারগুলো নীল না রেখে সফট নিউট্রাল স্লেট-গ্রে করা */
+html:not(.dark) [class*="border-amber-"],
+html:not(.dark) [class*="border-yellow-"] {
+  border-color: #E2E8F0 !important;
+}
+
+/* 3. কার্ডের ভেতরের হালকা ব্যাকগ্রাউন্ড ও ব্যাজগুলো খুব সফট অফ-হোয়াইট করা */
+html:not(.dark) [class*="bg-amber-"],
+html:not(.dark) [class*="bg-yellow-"] {
+  background-color: #F8FAFC !important;
+}
+
+/* 4. কার্ডের বাইরের র‍্যাপার গ্রেডিয়েন্টগুলোকে একদম হালকা সিলভার-স্লেট করা */
+html:not(.dark) [class*="from-amber-"],
+html:not(.dark) [class*="via-amber-"],
+html:not(.dark) [class*="to-amber-"],
+html:not(.dark) [class*="to-yellow-"],
+html:not(.dark) [class*="via-yellow-"] {
+  --tw-gradient-from: #E2E8F0 !important;
+  --tw-gradient-via: #F1F5F9 !important;
+  --tw-gradient-to: #E2E8F0 !important;
+}
+
+/* 5. শুধুমাত্র মূল CTA বাটনগুলোতে সফট ওশান-সায়ান অ্যাকসেন্ট রাখা */
+html:not(.dark) button[class*="from-amber-"],
+html:not(.dark) a > button[class*="from-amber-"] {
+  --tw-gradient-from: #0284C7 !important;
+  --tw-gradient-via: #0369A1 !important;
+  --tw-gradient-to: #0284C7 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.18) !important;
+}
+
+html:not(.dark) button[class*="from-amber-"]:hover,
+html:not(.dark) a > button[class*="from-amber-"]:hover {
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.26) !important;
+}
+
+html:not(.dark) button[class*="from-amber-"] svg,
+html:not(.dark) a > button[class*="from-amber-"] svg {
+  color: #FFFFFF !important;
+}
+
+/* 6. হাইলাইটেড হেডিং টেক্সট গ্রেডিয়েন্ট: গাঢ় স্লেট থেকে সফট সায়ান */
+html:not(.dark) .bg-clip-text[class*="from-amber-"] {
+  --tw-gradient-from: #0F172A !important;
+  --tw-gradient-via: #0369A1 !important;
+  --tw-gradient-to: #0284C7 !important;
+}
+
+/* 7. আইকন ও ছোট অ্যাকসেন্ট টেক্সটগুলোতে পরিমিত সফট সায়ান-ব্লু */
+html:not(.dark) [class*="text-amber-"],
+html:not(.dark) [class*="text-yellow-"] {
+  color: #0369A1 !important;
+}
+
+/* 8. মাউস হোভার স্পটলাইট: একদম হালকা, চোখের জন্য আরামদায়ক মিস্ট-ব্লু গ্লো */
+html:not(.dark) div[style*="radial-gradient"] {
+  filter: hue-rotate(165deg) saturate(0.85) opacity(0.65) !important;
+}
+
+/* 9. কার্ডের শ্যাডো একদম সফট ও ন্যাচারাল রাখা */
+html:not(.dark) [class*="shadow-\[0_"] {
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* 10. হেডার ইউটিলিটি ও ড্রপডাউন মেনু */
+html:not(.dark) .luxury-utility-controls .goog-te-gadget,
+html:not(.dark) .luxury-utility-controls .goog-te-gadget span {
+  color: #0F172A !important;
+}
+html:not(.dark) .luxury-utility-controls .goog-te-combo,
+html:not(.dark) [data-radix-popper-content-wrapper] [role="menu"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html:not(.dark) .luxury-utility-controls button {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
 }
 
 /* Custom Luxury Scrollbar */
@@ -128,11 +227,19 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #F59E0B, #B45309);
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F59E0B, #B45309);
+}
+
 ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #FBBF24;
 }
 
@@ -180,10 +287,11 @@
     duration-200
     focus:outline-none
     focus:ring-2
-    focus:ring-amber-400
-    bg-[#FFFDF9]
-    text-zinc-900
-    border-amber-500/45
+    focus:ring-sky-300
+    dark:focus:ring-amber-400
+    bg-white
+    text-slate-900
+    border-slate-200
     dark:bg-[#12100B]
     dark:text-amber-100
     dark:border-amber-500/50
@@ -259,4 +367,330 @@ body {
   50% {
     transform: translateY(12px) scale(1.06);
   }
+}
+
+
+/* =========================================================================
+   FLOATING WIDGETS & SOCIAL SIDEBAR (Dual-Theme: Snow White/Ocean Blue & Black/Gold)
+   ========================================================================= */
+
+/* --- 1. ScrollToTop Button --- */
+.bd-scroll-top-btn {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0284c7;
+  border: 2px solid rgba(2, 132, 199, 0.55);
+  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.22);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bd-scroll-top-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7, #2563eb);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.55);
+  transform: translateY(-4px);
+}
+
+.dark .bd-scroll-top-btn {
+  background: rgba(11, 11, 16, 0.95);
+  color: #fcd34d;
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.75);
+}
+.dark .bd-scroll-top-btn:hover {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b, #d97706);
+  color: #000000;
+  border-color: #fde68a;
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+  transform: translateY(-4px);
+}
+
+/* --- 2. TelegramButton & Bubble --- */
+.bd-tg-bubble {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1.5px solid rgba(14, 165, 233, 0.45);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.16);
+  transition: all 0.3s ease;
+}
+.bd-tg-bubble-wrap:hover .bd-tg-bubble {
+  border-color: #0284c7;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
+}
+.bd-tg-pointer {
+  border-left-color: rgba(14, 165, 233, 0.65);
+}
+
+.bd-tg-btn {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.45),
+    0 0 0 2px rgba(56, 189, 248, 0.65);
+  transition: box-shadow 0.3s ease;
+}
+.bd-tg-btn:hover {
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.68),
+    0 0 0 2px #38bdf8;
+}
+.bd-tg-icon {
+  fill: #ffffff;
+}
+
+.dark .bd-tg-bubble {
+  background: rgba(11, 11, 16, 0.95);
+  color: #fde68a;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+.dark .bd-tg-bubble-wrap:hover .bd-tg-bubble {
+  border-color: #fcd34d;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+.dark .bd-tg-pointer {
+  border-left-color: rgba(245, 158, 11, 0.65);
+}
+
+.dark .bd-tg-btn {
+  background: linear-gradient(135deg, #fcd34d, #fbbf24, #d97706);
+  color: #000000;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.48),
+    0 0 0 2px rgba(252, 211, 77, 0.75);
+}
+.dark .bd-tg-btn:hover {
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.78),
+    0 0 0 2px #fde68a;
+}
+.dark .bd-tg-icon {
+  fill: #000000;
+}
+
+/* --- 3. SocialSidebar Drawer --- */
+@keyframes socialBeamSweep20s {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  13% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+.animate-social-beam {
+  animation: socialBeamSweep20s 20s ease-in-out infinite;
+}
+
+.bd-social-drawer {
+  transform: translateY(-50%) translateX(calc(-100% + 34px));
+  opacity: 0.9;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+.bd-social-drawer.is-open {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.bd-social-box {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(14, 165, 233, 0.4);
+  border-left: 0;
+  box-shadow: 0 12px 35px rgba(2, 132, 199, 0.16);
+}
+.bd-social-tab {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(14, 165, 233, 0.5);
+  border-left: 0;
+  color: #0284c7;
+  box-shadow: 4px 0 20px rgba(2, 132, 199, 0.22);
+}
+.bd-social-tab:hover {
+  border-color: #0284c7;
+  box-shadow: 6px 0 26px rgba(2, 132, 199, 0.38);
+}
+.bd-social-beam-color {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(14, 165, 233, 0.45),
+    transparent
+  );
+}
+.bd-social-edge-line {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #0284c7,
+    transparent
+  );
+}
+
+.dark .bd-social-box {
+  background: rgba(11, 11, 16, 0.95);
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-left: 0;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.78),
+    0 0 25px rgba(245, 158, 11, 0.22);
+}
+.dark .bd-social-tab {
+  background: rgba(11, 11, 16, 0.95);
+  border: 1.5px solid rgba(251, 191, 36, 0.65);
+  border-left: 0;
+  color: #fcd34d;
+  box-shadow: 4px 0 24px rgba(245, 158, 11, 0.38);
+}
+.dark .bd-social-tab:hover {
+  border-color: #fde68a;
+  box-shadow: 6px 0 30px rgba(251, 191, 36, 0.65);
+}
+.dark .bd-social-beam-color {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(251, 191, 36, 0.55),
+    transparent
+  );
+}
+.dark .bd-social-edge-line {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #fcd34d,
+    transparent
+  );
+}
+
+
+/* --- GetFreeAIButton (White/Black Glass by default, Blue/Gold on Hover) --- */
+.bd-free-ai-bubble {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1.5px solid rgba(2, 132, 199, 0.45);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.14);
+  transition: all 0.3s ease;
+}
+.bd-free-ai-bubble-wrap:hover .bd-free-ai-bubble {
+  border-color: #0284c7;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+}
+.bd-free-ai-pointer {
+  border-left-color: rgba(2, 132, 199, 0.6);
+}
+
+.bd-free-ai-btn {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0284c7;
+  border: 2px solid rgba(2, 132, 199, 0.55);
+  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.2);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bd-free-ai-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7, #2563eb);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.55);
+}
+
+/* Dark Mode (Obsidian Black & Gold) */
+.dark .bd-free-ai-bubble {
+  background: rgba(11, 11, 16, 0.95);
+  color: #fde68a;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+.dark .bd-free-ai-bubble-wrap:hover .bd-free-ai-bubble {
+  border-color: #fcd34d;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+.dark .bd-free-ai-pointer {
+  border-left-color: rgba(245, 158, 11, 0.65);
+}
+
+.dark .bd-free-ai-btn {
+  background: rgba(11, 11, 16, 0.95);
+  color: #fcd34d;
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.75);
+}
+.dark .bd-free-ai-btn:hover {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b, #d97706);
+  color: #000000;
+  border-color: #fde68a;
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+}
+
+
+/* --- 2. TelegramButton (White/Black Glass by default, Blue/Gold on Hover) --- */
+.bd-tg-bubble {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1.5px solid rgba(2, 132, 199, 0.45);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.14);
+  transition: all 0.3s ease;
+}
+.bd-tg-bubble-wrap:hover .bd-tg-bubble {
+  border-color: #0284c7;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+}
+.bd-tg-pointer {
+  border-left-color: rgba(2, 132, 199, 0.6);
+}
+
+.bd-tg-btn {
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(2, 132, 199, 0.55);
+  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.2);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bd-tg-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7, #2563eb);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.55);
+}
+.bd-tg-icon {
+  fill: #0284c7;
+  transition: fill 0.3s ease;
+}
+.bd-tg-btn:hover .bd-tg-icon {
+  fill: #ffffff;
+}
+
+/* Dark Mode (Obsidian Black & Gold) */
+.dark .bd-tg-bubble {
+  background: rgba(11, 11, 16, 0.95);
+  color: #fde68a;
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+.dark .bd-tg-bubble-wrap:hover .bd-tg-bubble {
+  border-color: #fcd34d;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+.dark .bd-tg-pointer {
+  border-left-color: rgba(245, 158, 11, 0.65);
+}
+
+.dark .bd-tg-btn {
+  background: rgba(11, 11, 16, 0.95);
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.75);
+}
+.dark .bd-tg-btn:hover {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b, #d97706);
+  border-color: #fde68a;
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
+}
+.dark .bd-tg-icon {
+  fill: #fcd34d;
+}
+.dark .bd-tg-btn:hover .bd-tg-icon {
+  fill: #000000;
 }
