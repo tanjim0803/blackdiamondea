@@ -35,9 +35,12 @@ const TRADING_PANEL = {
   price: 59,
   originalPrice: 99,
   images: [
-    "/assets/pro-tools/trading-panel-1.webp",
-    "/assets/pro-tools/trading-panel-2.webp",
-    "/assets/pro-tools/trading-panel-3.webp",
+    "/assets/pro-tools/trading-panel-1.gif",
+    "/assets/pro-tools/trading-panel-2.gif",
+    "/assets/pro-tools/trading-panel-3.gif",
+    "/assets/pro-tools/trading-panel-4.gif",
+    "/assets/pro-tools/trading-panel-5.gif",
+    "/assets/pro-tools/trading-panel-6.webp",
   ],
   icon: SlidersHorizontal,
   features: [
@@ -360,6 +363,22 @@ export default function SpecialProToolsPage() {
     setLightbox((prev) => ({ ...prev, isOpen: false }));
   };
 
+  const handleLightboxPrev = (e) => {
+    e?.stopPropagation();
+    setLightbox((prev) => ({
+      ...prev,
+      index: (prev.index - 1 + prev.images.length) % prev.images.length,
+    }));
+  };
+
+  const handleLightboxNext = (e) => {
+    e?.stopPropagation();
+    setLightbox((prev) => ({
+      ...prev,
+      index: (prev.index + 1) % prev.images.length,
+    }));
+  };
+
   useEffect(() => {
     if (!lightbox.isOpen) return;
     const handleKeyDown = (e) => {
@@ -575,7 +594,7 @@ export default function SpecialProToolsPage() {
       </div>
 
       {/* =====================================================================
-          FULL-SCREEN IMAGE LIGHTBOX
+          FULL-SCREEN IMAGE LIGHTBOX WITH MANUAL LEFT/RIGHT ARROWS
          ===================================================================== */}
       {lightbox.isOpen && (
         <div
@@ -599,18 +618,60 @@ export default function SpecialProToolsPage() {
               <button
                 type="button"
                 onClick={closeLightbox}
+                aria-label="Close zoom view"
                 className="w-8 h-8 rounded-full bg-slate-200 dark:bg-zinc-800 hover:bg-sky-600 dark:hover:bg-amber-500 text-slate-800 dark:text-zinc-200 hover:text-white dark:hover:text-black flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="relative w-full h-[55vh] sm:h-[70vh] bg-slate-950 flex items-center justify-center">
+            <div className="relative w-full h-[55vh] sm:h-[70vh] bg-slate-950 flex items-center justify-center select-none">
               <img
+                key={lightbox.images[lightbox.index]}
                 src={lightbox.images[lightbox.index]}
-                alt={lightbox.title}
+                alt={`${lightbox.title} - ${lightbox.index + 1}`}
                 className="max-w-full max-h-full object-contain"
               />
+
+              {lightbox.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleLightboxPrev}
+                    aria-label="Previous zoomed slide"
+                    className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-sky-500 dark:hover:bg-amber-400 text-white hover:text-white dark:hover:text-black border border-white/20 flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleLightboxNext}
+                    aria-label="Next zoomed slide"
+                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/75 hover:bg-sky-500 dark:hover:bg-amber-400 text-white hover:text-white dark:hover:text-black border border-white/20 flex items-center justify-center shadow-lg transition-all duration-200 cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/75 backdrop-blur-md border border-white/15">
+                    {lightbox.images.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        aria-label={`View slide ${idx + 1}`}
+                        onClick={() =>
+                          setLightbox((prev) => ({ ...prev, index: idx }))
+                        }
+                        className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                          idx === lightbox.index
+                            ? "w-6 bg-sky-400 dark:bg-amber-400"
+                            : "w-2 bg-zinc-400 hover:bg-white"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
