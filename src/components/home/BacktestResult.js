@@ -9,10 +9,11 @@ import BlackDiamondEaV9_eurusd_Fix__no_04 from "../../../public/assets/home/back
 import BlackDiamondEaV9_eurusd_Fix__no_05 from "../../../public/assets/home/backtest-result/BlackDiamondEaV9_usdchf_no 05.png";
 import BlackDiamondEaV9_eurusd_Fix__no_06 from "../../../public/assets/home/backtest-result/BlackDiamondEaV9_audusd_no 06.png";
 import PerformanceCover from "../../../public/assets/home/backtest-result/blackdiamond back test result.webp";
-import { X, ChevronLeft, ChevronRight, Award, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Award, ZoomIn, RotateCw } from "lucide-react";
 
 export default function BacktestResult() {
   const [activeIndex, setActiveIndex] = useState(null);
+  const [flippedMap, setFlippedMap] = useState({});
   const sectionRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 500, y: 300 });
   const [isHovered, setIsHovered] = useState(false);
@@ -24,6 +25,7 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_01,
       alt: "EURUSD Fix Result 1",
       label: "EURUSD • Fix Lot",
+      tag: "Fix Mode",
     },
     {
       id: 2,
@@ -31,6 +33,7 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_02,
       alt: "EURUSD Per Result 2",
       label: "EURUSD • Auto Risk",
+      tag: "Risk %",
     },
     {
       id: 3,
@@ -38,6 +41,7 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_03,
       alt: "GBPUSD Result 3",
       label: "GBPUSD • 99% Quality",
+      tag: "Tick Data",
     },
     {
       id: 4,
@@ -45,6 +49,7 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_04,
       alt: "USDJPY Result 4",
       label: "USDJPY • 99% Quality",
+      tag: "Tick Data",
     },
     {
       id: 5,
@@ -52,6 +57,7 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_05,
       alt: "USDCHF Result 5",
       label: "USDCHF • 99% Quality",
+      tag: "Tick Data",
     },
     {
       id: 6,
@@ -59,8 +65,13 @@ export default function BacktestResult() {
       result: BlackDiamondEaV9_eurusd_Fix__no_06,
       alt: "AUDUSD Result 6",
       label: "AUDUSD • 99% Quality",
+      tag: "Tick Data",
     },
   ];
+
+  const handleCardClick = (id) => {
+    setFlippedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleMouseMove = (e) => {
     if (!sectionRef.current) return;
@@ -106,18 +117,17 @@ export default function BacktestResult() {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full overflow-hidden bg-[#FAF7F0] text-zinc-900 dark:bg-[#050507] dark:text-white py-10 md:py-12 lg:py-14 transition-colors duration-300"
+      className="relative w-full overflow-hidden bg-[#FAF7F0] text-zinc-900 dark:bg-[#050507] dark:text-white py-8 md:py-10 transition-colors duration-300"
     >
-      {/* Subtle Background Image (হালকাভাবে দৃশ্যমান ব্যাকগ্রাউন্ড ইমেজ) */}
+      {/* Subtle Background Image */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Image
           src={PerformanceCover}
           alt="Backtest Background"
           fill
-          className="object-cover object-center opacity-12 dark:opacity-20 scale-105"
+          className="object-cover object-center opacity-10 dark:opacity-15 scale-105"
         />
-        {/* Soft Theme Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF7F0]/85 via-[#FAF7F0]/65 to-[#FAF7F0]/90 dark:from-[#050507]/85 dark:via-[#050507]/65 dark:to-[#050507]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF7F0]/90 via-[#FAF7F0]/75 to-[#FAF7F0]/95 dark:from-[#050507]/90 dark:via-[#050507]/75 dark:to-[#050507]/95" />
       </div>
 
       {/* Subtle Cyber Grid */}
@@ -135,80 +145,107 @@ export default function BacktestResult() {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: isHovered ? 1 : 0.35,
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.15), transparent 70%)`,
+          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.14), transparent 70%)`,
         }}
       />
 
-      <div className="container relative z-10 mx-auto px-4 space-y-8 lg:space-y-10">
-        {/* Compact Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.18)]">
+      <div className="container relative z-10 mx-auto px-4 space-y-6 lg:space-y-7">
+        {/* Compact Single-Line Header */}
+        <div className="max-w-3xl mx-auto text-center space-y-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.16)]">
             <Award className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
-              99.90% Real Tick Modeling Quality
+              Real Tick Modeling
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            BlackDiamond_SpecialEa V9.5{" "}
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+            BlackDiamond Special EA V9.5{" "}
             <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
-              Backtest Result 99% Quality
+              • 99.9% Backtest
             </span>
           </h2>
         </div>
 
-        {/* 3D Flip Cards Grid Area */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-center gap-6">
-          {backtestCards.map((card, index) => (
-            <div
-              key={card.id}
-              className="w-full flex justify-center items-center"
-            >
-              <div className="group h-80 sm:h-88 w-full max-w-[360px] perspective-[1000px]">
-                <div className="relative h-full w-full transition-all duration-1000 transform-3d group-hover:transform-[rotateY(180deg)]">
-                  {/* Front Side */}
-                  <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-lg dark:shadow-[0_12px_35px_rgba(0,0,0,0.85)] backface-hidden border border-amber-500/50 dark:border-amber-400/45 bg-white dark:bg-[#0B0B10] cursor-pointer">
-                    <Image
-                      src={card.cover}
-                      alt="Performance Cover"
-                      fill
-                      className="object-cover"
-                    />
-                    {/* Bottom Gold Tag */}
-                    <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-black/80 backdrop-blur-md border border-amber-400/35 flex items-center justify-between">
-                      <span className="text-xs font-bold text-amber-300 tracking-wide">
-                        {card.label}
-                      </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-300">
-                        Hover to Flip ↻
-                      </span>
-                    </div>
-                  </div>
+        {/* Modern Compact 3D Flip Cards Grid (Hover on Desktop + Click Flip on Mobile) */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {backtestCards.map((card, index) => {
+            const isFlipped = !!flippedMap[card.id];
 
-                  {/* Back Side */}
-                  <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(245,158,11,0.3)] border border-amber-400/70 transform-[rotateY(180deg)] backface-hidden bg-[#0B0B10]">
-                    <div
-                      className="relative w-full h-full cursor-zoom-in"
-                      onClick={() => setActiveIndex(index)}
-                    >
+            return (
+              <div key={card.id} className="w-full">
+                <div
+                  onClick={() => handleCardClick(card.id)}
+                  className="group h-52 sm:h-56 w-full perspective-[1000px] cursor-pointer"
+                >
+                  <div
+                    className={`relative h-full w-full transition-all duration-700 transform-3d group-hover:transform-[rotateY(180deg)] ${
+                      isFlipped ? "transform-[rotateY(180deg)]" : ""
+                    }`}
+                  >
+                    {/* Front Side */}
+                    <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-md dark:shadow-[0_10px_28px_rgba(0,0,0,0.75)] backface-hidden border border-amber-500/45 dark:border-amber-400/35 bg-white dark:bg-[#0B0B10]">
                       <Image
-                        src={card.result}
-                        alt={card.alt}
+                        src={card.cover}
+                        alt="Performance Cover"
                         fill
-                        className="object-cover"
+                        className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-black/25 hover:bg-black/10 transition-colors flex items-end justify-center pb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 text-black font-bold text-xs shadow-lg">
-                          <ZoomIn className="w-3.5 h-3.5" />
-                          Click to Enlarge
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25" />
+
+                      {/* Top Modern Badge */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                        <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 backdrop-blur-md border border-amber-300/40 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+                          {card.tag}
                         </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-zinc-200">
+                          <RotateCw className="w-2.5 h-2.5 text-amber-400" />
+                          Flip
+                        </span>
+                      </div>
+
+                      {/* Bottom Compact Label */}
+                      <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-black/75 backdrop-blur-md border border-amber-400/30 flex items-center justify-between">
+                        <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide">
+                          {card.label}
+                        </span>
+                        <span className="text-[11px] font-bold text-amber-300">
+                          Preview →
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Back Side */}
+                    <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-[0_0_28px_rgba(245,158,11,0.28)] border border-amber-400/70 transform-[rotateY(180deg)] backface-hidden bg-[#0B0B10]">
+                      <div
+                        className="relative w-full h-full cursor-zoom-in"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveIndex(index);
+                        }}
+                      >
+                        <Image
+                          src={card.result}
+                          alt={card.alt}
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end justify-between p-3">
+                          <span className="text-xs font-bold text-amber-200 truncate pr-2">
+                            {card.label}
+                          </span>
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-400 text-black font-extrabold text-[11px] shadow-md shrink-0">
+                            <ZoomIn className="w-3.5 h-3.5" />
+                            Zoom
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

@@ -9,15 +9,15 @@ import {
   Globe,
   Headphones,
   Sparkles,
+  ChevronDown,
 } from "lucide-react";
 
 const SPECIALTY_PARTS = [
   {
-    partNumber: "",
+    id: "algo",
     title: "Algorithmic Core & Execution",
-    subtitle: "Institutional precision & multi-strategy logic",
+    subtitle: "Multi-strategy precision & fast logic",
     icon: Cpu,
-    accent: "amber",
     items: [
       "Auto Market Analysis with Advanced Algorithm",
       "Smart Entry & Exit System",
@@ -31,11 +31,10 @@ const SPECIALTY_PARTS = [
     ],
   },
   {
-    partNumber: "",
+    id: "prop",
     title: "Capital & Prop Firm Protection",
-    subtitle: "Zero dangerous grid or martingale exposure",
+    subtitle: "Zero grid or martingale exposure",
     icon: ShieldCheck,
-    accent: "emerald",
     items: [
       "No Martingale Strategy",
       "No Grid Trading",
@@ -50,11 +49,10 @@ const SPECIALTY_PARTS = [
     ],
   },
   {
-    partNumber: "",
+    id: "broker",
     title: "Account & Broker Freedom",
-    subtitle: "Universal compatibility across all setups",
+    subtitle: "Live, Demo, Prop Firm & FTMO ready",
     icon: Globe,
-    accent: "sky",
     items: [
       "Any Broker & Any Account Type Support",
       "Works on Live, Demo, Prop Firm & FTMO Accounts",
@@ -68,11 +66,10 @@ const SPECIALTY_PARTS = [
     ],
   },
   {
-    partNumber: "",
+    id: "vip",
     title: "Hands-Free Automation & VIP Care",
-    subtitle: "Plug-and-play setup with lifetime support",
+    subtitle: "24/7 VPS friendly with lifetime support",
     icon: Headphones,
-    accent: "amber",
     items: [
       "Fully Automated Trading Solution",
       "No Signal Service Required",
@@ -87,7 +84,114 @@ const SPECIALTY_PARTS = [
   },
 ];
 
+function SpecialtyAccordionCard({
+  part,
+  isOpen,
+  onHoverOpen,
+  onHoverClose,
+  onToggle,
+}) {
+  const IconComponent = part.icon;
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-expanded={isOpen}
+      onMouseEnter={onHoverOpen}
+      onMouseLeave={onHoverClose}
+      onClick={onToggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onToggle();
+        }
+      }}
+      className={`rounded-2xl p-[1px] transition-all duration-300 cursor-pointer select-none ${
+        isOpen
+          ? "bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 shadow-[0_0_30px_rgba(245,158,11,0.24)]"
+          : "bg-gradient-to-b from-amber-500/40 via-amber-400/15 to-amber-500/40 dark:from-amber-500/35 dark:via-zinc-800/70 dark:to-amber-500/25 shadow-sm hover:from-amber-400/70 hover:to-yellow-500/70"
+      }`}
+    >
+      <div className="rounded-[15px] bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-xl p-4 sm:p-5">
+        {/* Full-Card Header */}
+        <div className="w-full flex items-center justify-between gap-3 text-left">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-yellow-600 flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                isOpen ? "scale-105 shadow-[0_0_16px_rgba(245,158,11,0.4)]" : ""
+              }`}
+            >
+              <IconComponent className="w-4 h-4 text-black stroke-[2.3]" />
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-white truncate">
+                {part.title}
+              </h3>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                {part.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className={`hidden sm:inline-block px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border transition-colors ${
+                isOpen
+                  ? "bg-amber-400/20 border-amber-400/50 text-amber-700 dark:text-amber-300"
+                  : "bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400"
+              }`}
+            >
+              {isOpen ? `${part.items.length} Open` : `${part.items.length} Items`}
+            </span>
+
+            <span
+              className={`w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-300 transition-transform duration-300 ${
+                isOpen ? "rotate-180 bg-amber-400/20" : ""
+              }`}
+            >
+              <ChevronDown className="w-4 h-4" />
+            </span>
+          </div>
+        </div>
+
+        {/* Expandable Feature List */}
+        <div
+          className={`grid transition-all duration-300 ease-out ${
+            isOpen
+              ? "grid-rows-[1fr] opacity-100 mt-3.5 pt-3.5 border-t border-amber-500/20"
+              : "grid-rows-[0fr] opacity-0 mt-0 pt-0 border-t-0"
+          }`}
+        >
+          <ul className="overflow-hidden space-y-1.5">
+            {part.items.map((feature, fIdx) => (
+              <li
+                key={fIdx}
+                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-amber-500/[0.04] hover:bg-amber-500/12 transition-colors"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Image
+                    className="w-3.5 h-3.5 object-contain shrink-0"
+                    src={DiamondIcon}
+                    alt="Diamond Icon"
+                  />
+                  <span className="text-xs sm:text-[13px] font-medium text-zinc-700 dark:text-zinc-200 truncate sm:whitespace-normal">
+                    {feature}
+                  </span>
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80 shrink-0" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function OurSpecialty() {
+  const [activeId, setActiveId] = useState(null);
   const sectionRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 500, y: 250 });
   const [isHovered, setIsHovered] = useState(false);
@@ -101,13 +205,20 @@ export default function OurSpecialty() {
     });
   };
 
+  const handleToggle = (id) => {
+    setActiveId((prev) => (prev === id ? null : id));
+  };
+
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full overflow-hidden bg-[#FAF7F0] text-zinc-900 dark:bg-[#050507] dark:text-white py-10 md:py-12 lg:py-14 transition-colors duration-300"
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setActiveId(null);
+      }}
+      className="relative w-full overflow-hidden bg-[#FAF7F0] text-zinc-900 dark:bg-[#050507] dark:text-white py-8 md:py-10 transition-colors duration-300"
     >
       {/* Subtle Cyber Grid */}
       <div
@@ -124,88 +235,42 @@ export default function OurSpecialty() {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: isHovered ? 1 : 0.35,
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.15), transparent 70%)`,
+          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(245, 158, 11, 0.14), transparent 70%)`,
         }}
       />
 
-      <div className="container relative z-10 mx-auto px-4 space-y-8 lg:space-y-10">
-        {/* Compact Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_18px_rgba(245,158,11,0.18)]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
-              37+ Institutional Trading Capabilities
+      <div className="container relative z-10 mx-auto px-4 space-y-6">
+        {/* Compact Header */}
+        <div className="max-w-2xl mx-auto text-center space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
+              37+ Trading Capabilities
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
             Our{" "}
             <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
               Specialty
             </span>
           </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-medium">
-            Engineered across four core pillars for stability, prop-firm safety, and effortless automation.
-          </p>
         </div>
 
-        {/* 2x2 Part-by-Part Structured Grid */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {SPECIALTY_PARTS.map((part, idx) => {
-            const IconComponent = part.icon;
-            return (
-              <div
-                key={idx}
-                className="group relative rounded-3xl p-[1px] bg-gradient-to-b from-amber-500/45 via-amber-400/20 to-amber-500/45 dark:from-amber-500/40 dark:via-zinc-800/70 dark:to-amber-500/30 hover:from-amber-400 hover:to-yellow-500 shadow-md hover:shadow-[0_0_35px_rgba(245,158,11,0.22)] transition-all duration-300"
-              >
-                <div className="h-full rounded-3xl bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-2xl p-6 sm:p-7 flex flex-col space-y-5 transition-colors duration-300">
-                  
-                  {/* Card Part Header */}
-                  <div className="flex items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-600 flex items-center justify-center shadow-[0_0_18px_rgba(245,158,11,0.35)] shrink-0">
-                        <IconComponent className="w-5 h-5 text-black stroke-[2.2]" />
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-mono font-extrabold uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                          {part.partNumber}
-                        </span>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white leading-tight">
-                          {part.title}
-                        </h3>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                          {part.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Clean Part Items List */}
-                  <ul className="space-y-2.5">
-                    {part.items.map((feature, fIdx) => (
-                      <li
-                        key={fIdx}
-                        className="group/item flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-amber-500/10 dark:hover:bg-amber-500/10 transition-all duration-200 cursor-default"
-                      >
-                        <div className="w-5 h-5 rounded-md bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                          <Image
-                            className="w-3.5 h-3.5 object-contain"
-                            src={DiamondIcon}
-                            alt="Diamond Icon"
-                          />
-                        </div>
-                        <span className="text-sm sm:text-[15px] font-medium text-zinc-800 dark:text-zinc-200 group-hover/item:text-amber-800 dark:group-hover/item:text-amber-200 group-hover/item:translate-x-1 transition-all duration-200">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-              </div>
-            );
-          })}
+        {/* 2x2 Hover-Open / Leave-Close on Desktop & Tap-Toggle on Mobile */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          {SPECIALTY_PARTS.map((part) => (
+            <SpecialtyAccordionCard
+              key={part.id}
+              part={part}
+              isOpen={activeId === part.id}
+              onHoverOpen={() => setActiveId(part.id)}
+              onHoverClose={() =>
+                setActiveId((prev) => (prev === part.id ? null : prev))
+              }
+              onToggle={() => handleToggle(part.id)}
+            />
+          ))}
         </div>
       </div>
 
