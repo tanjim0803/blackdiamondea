@@ -34,7 +34,18 @@ export async function checkUserExists(email) {
   const rows = await getSheetsData();
   // Row 1 is header, data starts at row 2 (index 1)
   // Email is column C → index 2
-  return rows.slice(1).some((row) => row[2] === email);
+  const target = String(email || "")
+    .trim()
+    .toLowerCase();
+
+  return rows
+    .slice(1)
+    .some(
+      (row) =>
+        String(row[2] || "")
+          .trim()
+          .toLowerCase() === target,
+    );
 }
 
 export async function addUser(uid, name, email, phone) {
@@ -58,6 +69,29 @@ export async function getOrders() {
     range: `${ORDERS_TAB}!A:J`,
   });
   return res.data.values || [];
+}
+
+// Used by the public free-download form to avoid duplicate entries.
+export async function hasClaimedFreeProduct(email, orders = null) {
+  const target = String(email || "")
+    .trim()
+    .toLowerCase();
+
+  if (!target) return false;
+
+  const rows = orders || (await getOrders());
+
+  // Row 1 is the header. Columns: D=Email (index 3), F=Product (index 5).
+  return rows.slice(1).some((row) => {
+    const rowEmail = String(row[3] || "")
+      .trim()
+      .toLowerCase();
+    const rowProduct = String(row[5] || "")
+      .trim()
+      .toLowerCase();
+
+    return rowEmail === target && rowProduct === "blackdiamond_free";
+  });
 }
 
 export async function addOrder({

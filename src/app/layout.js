@@ -7,8 +7,6 @@ import "./globals.css";
 import Footer from "@/components/shared/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import TelegramButton from "@/components/shared/TelegramButton";
 import GetFreeAIButton from "@/components/shared/GetFreeAIButton";
 import ScrollToTop from "@/components/shared/scroll-to-top";
@@ -81,18 +79,6 @@ export default function RootLayout({ children }) {
             </>
           )}
 
-          <ToastContainer
-            position="top-right"
-            autoClose={5000}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick
-            rtl={false}
-            pauseOnFocusLoss
-            draggable
-            pauseOnHover
-            theme="dark"
-          />
         </ThemeProvider>
 
         {/* Histats */}

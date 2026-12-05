@@ -6,8 +6,7 @@ import { ThemeToggleButton } from "./theme-toggle-button";
 import GoogleTranslate from "./google-translate";
 import StickyHeader from "./sticky-header";
 import { Button } from "../ui/button";
-import { usePathname, useRouter } from "next/navigation";
-import { useAuthState } from "react-firebase-hooks/auth";
+import { usePathname } from "next/navigation";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -17,10 +16,6 @@ import {
   NavigationMenuTrigger,
 } from "../ui/navigation-menu";
 import MobileMenu from "./mobile-menu";
-import LoginIcon from "./login-icon";
-import { auth } from "@/lib/firebase";
-import { signOut } from "firebase/auth";
-import LogoutIcon from "./login-icon";
 import {
   CloudDownload,
   Sparkles,
@@ -30,23 +25,24 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import FreeOfferPopup from "../popup/FreeOfferPopup";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export const Header = () => {
   const [isFreePopupOpen, setIsFreePopupOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
   const pathname = usePathname();
-  const router = useRouter();
-  const [user] = useAuthState(auth);
 
   const navRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 300, y: 40 });
   const [isHovered, setIsHovered] = useState(false);
-
-  // Prevents Radix UI SSR vs Client ID Hydration Mismatch
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const handleMouseMove = (e) => {
     if (!navRef.current) return;
@@ -55,16 +51,6 @@ export const Header = () => {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
-  };
-
-  const handleLogout = () => {
-    signOut(auth)
-      .then(() => {
-        router.push("/login");
-      })
-      .catch((err) => {
-        throw err;
-      });
   };
 
   return (
@@ -304,27 +290,6 @@ export const Header = () => {
                     <ArrowUpRight className="w-4 h-4 text-sky-600 dark:text-amber-300" />
                   </Button>
                 </a>
-
-                {user ? (
-                  <Button
-                    onClick={handleLogout}
-                    variant="outline"
-                    className="h-10 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:hover:bg-rose-900/80 dark:text-rose-200 border-rose-200 dark:border-rose-500/50 font-semibold text-sm transition-all duration-300 cursor-pointer flex items-center gap-1.5"
-                  >
-                    <LogoutIcon className="text-rose-600 dark:text-rose-300 w-4 h-4" />
-                    <span>Logout</span>
-                  </Button>
-                ) : (
-                  <Link href="/login">
-                    <Button
-                      variant="outline"
-                      className="h-10 px-5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-[#1A1407] dark:hover:bg-amber-500/25 dark:text-amber-200 dark:hover:text-white border-sky-200 dark:border-amber-400/60 font-bold text-sm tracking-wide transition-all duration-300 cursor-pointer flex items-center gap-1.5"
-                    >
-                      <LoginIcon className="text-sky-600 dark:text-amber-300 w-4 h-4" />
-                      <span>Login</span>
-                    </Button>
-                  </Link>
-                )}
               </div>
             </div>
           </div>
