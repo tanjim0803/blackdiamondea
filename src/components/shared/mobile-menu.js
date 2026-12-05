@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Menu,
   Home,
+  SlidersHorizontal,
   Building2,
   LineChart,
   Calendar,
@@ -19,7 +20,6 @@ import {
   SheetContent,
   SheetFooter,
   SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
@@ -75,20 +75,14 @@ export default function MobileMenu() {
           side="right"
           className="w-[84%] max-w-[330px] p-0 flex flex-col justify-between bg-[#FAF7F0]/98 dark:bg-[#07070A]/98 backdrop-blur-2xl border-l border-amber-500/35 text-zinc-900 dark:text-white shadow-[-15px_0_45px_rgba(0,0,0,0.55)]"
         >
-          {/* Top Brand Header */}
-          <SheetHeader className="px-5 pt-5 pb-4 border-b border-amber-500/20 text-left">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 w-fit mb-1">
-              <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
+          {/* Top Brand Header + Divider Line */}
+          <SheetHeader className="px-5 py-4 border-b border-amber-500/25 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-transparent border border-amber-500/35 w-fit shadow-[0_0_15px_rgba(245,158,11,0.12)]">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] bg-gradient-to-r from-amber-800 to-amber-600 dark:from-amber-200 dark:to-amber-400 bg-clip-text text-transparent">
                 BlackDiamondEA
               </span>
             </div>
-            <SheetTitle className="text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white">
-              Navigation{" "}
-              <span className="bg-gradient-to-r from-amber-600 to-yellow-500 dark:from-amber-200 dark:to-amber-400 bg-clip-text text-transparent">
-                Menu
-              </span>
-            </SheetTitle>
           </SheetHeader>
 
           {/* Scrollable Navigation Links */}
@@ -106,6 +100,23 @@ export default function MobileMenu() {
               <span className="flex items-center gap-3">
                 <Home className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span>Home</span>
+              </span>
+              <ChevronRight className="w-4 h-4 opacity-50 group-hover:translate-x-0.5 group-hover:opacity-100 transition-all" />
+            </Link>
+
+            {/* Special Pro Tools */}
+            <Link
+              href="/special-pro-tools"
+              onClick={handleLinkClick}
+              className={`group flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
+                pathname === "/special-pro-tools"
+                  ? "bg-gradient-to-r from-amber-400/20 to-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.18)]"
+                  : "text-zinc-700 dark:text-zinc-300 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 border border-transparent"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <SlidersHorizontal className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span>Special Pro Tools</span>
               </span>
               <ChevronRight className="w-4 h-4 opacity-50 group-hover:translate-x-0.5 group-hover:opacity-100 transition-all" />
             </Link>
@@ -192,19 +203,10 @@ export default function MobileMenu() {
             </Link>
           </div>
 
-          {/* Bottom Action Footer: Theme Toggle */}
-          <SheetFooter className="p-4 border-t border-amber-500/25 bg-white/70 dark:bg-[#0B0B10]/90 backdrop-blur-xl">
-            <div className="w-full flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <ThemeToggleButton />
-                <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                  Theme
-                </span>
-              </div>
-
-              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-700/70 dark:text-amber-300/70">
-                No account needed
-              </span>
+          {/* Bottom Action Footer: Theme Toggle on Right */}
+          <SheetFooter className="px-5 py-4 border-t border-amber-500/25 bg-white/75 dark:bg-[#0B0B10]/95 backdrop-blur-xl">
+            <div className="w-full flex items-center justify-end">
+              <ThemeToggleButton />
             </div>
           </SheetFooter>
         </SheetContent>
