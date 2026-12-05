@@ -1,95 +1,70 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "@/lib/firebase";
-import Link from "next/link";
-import { Loader2, Download, X } from "lucide-react";
+import { useState } from "react";
+import { Loader2, Download, X, Sparkles } from "lucide-react";
 
 export default function FreeOfferPopup({ isOpen, setIsOpen }) {
-  const [user, loadingAuth] = useAuthState(auth);
-  const [hasDownloaded, setHasDownloaded] = useState(false);
-  const [checkingStatus, setCheckingStatus] = useState(true);
-
-  // 'Buy Free' order state
+  const [form, setForm] = useState({ name: "", email: "" });
   const [processing, setProcessing] = useState(false);
   const [success, setSuccess] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState("");
+  const [alreadyClaimed, setAlreadyClaimed] = useState(false);
+  const [error, setError] = useState("");
 
-  // 1. Check if logged-in user already downloaded the free version via API route
-  const checkDownloadStatus = useCallback(async () => {
-    if (user?.email) {
-      try {
-        setCheckingStatus(true);
-        const res = await fetch(
-          `/api/orders?email=${encodeURIComponent(user.email)}`,
-        );
-        const data = await res.json();
-
-        if (data.success && data.hasDownloaded) {
-          setHasDownloaded(true);
-          setSuccess(true); // Automatically mark as success state if already downloaded
-          if (data.downloadLink) {
-            setDownloadUrl(data.downloadLink);
-          }
-        }
-      } catch (err) {
-        console.error("Failed to check download status", err);
-      } finally {
-        setCheckingStatus(false);
-      }
-    } else {
-      setCheckingStatus(false);
-    }
-  }, [user]);
-
-  useEffect(() => {
-    if (!loadingAuth) {
-      checkDownloadStatus();
-    }
-  }, [user, loadingAuth, checkDownloadStatus]);
-
-  
   const handleClose = () => {
     setIsOpen(false);
+    try {
+      sessionStorage.setItem("free_popup_dismissed", "true");
+    } catch {
+      // sessionStorage can be unavailable in private browsing.
+    }
   };
 
-  // Handle 'Buy Free' action: saves order to database, marks as downloaded, and opens Google Drive
-  const handleBuyFree = async () => {
+  const handleChange = (field, value) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
     setProcessing(true);
+
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          uid: user?.uid,
-          name:
-            user?.displayName || user?.email?.split("@")[0] || "Valued User",
-          email: user?.email,
-          phone: user?.phoneNumber || "N/A",
+          name: form.name,
+          email: form.email,
+          phone: "N/A",
           product: "BlackDiamond_Free",
           price: 0,
           paymentMethod: "free",
         }),
       });
       const data = await res.json();
-      if (!data.success) throw new Error(data.message);
+      if (!data.success) throw new Error(data.message || "Something went wrong.");
 
-      setDownloadUrl(data.downloadLink);
+      setDownloadUrl(data.downloadLink || "");
+      setAlreadyClaimed(Boolean(data.alreadyClaimed));
       setSuccess(true);
-      setHasDownloaded(true);
 
-      // Automatically open the Google Drive download link in a new tab
-      window.open(data.downloadLink, "_blank", "noopener,noreferrer");
+      try {
+        localStorage.setItem("bd_free_claimed", "true");
+      } catch {
+        // localStorage can be unavailable in private browsing.
+      }
+
+      if (data.downloadLink) {
+        window.open(data.downloadLink, "_blank", "noopener,noreferrer");
+      }
     } catch (err) {
-      alert(err.message || "Something went wrong.");
+      setError(err.message || "Something went wrong.");
     } finally {
       setProcessing(false);
     }
   };
 
-  // Do not render anything if closed or still verifying database state
-  if (!isOpen || checkingStatus) return null;
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-5 bg-black/67 animate-in fade-in duration-200 font-sans">
@@ -97,6 +72,7 @@ export default function FreeOfferPopup({ isOpen, setIsOpen }) {
         {/* Close Button */}
         <button
           onClick={handleClose}
+          aria-label="Close free download popup"
           className="absolute top-[18px] right-[20px] bg-white/[0.08] border border-white/15 text-[#bbb] w-[38px] h-[38px] rounded-full text-[20px] cursor-pointer flex items-center justify-center z-10 transition-all duration-250 hover:bg-[#ff416c] hover:text-white hover:border-[#ff416c]"
         >
           <X size={18} />
@@ -119,67 +95,27 @@ export default function FreeOfferPopup({ isOpen, setIsOpen }) {
 
         {/* Content Area */}
         <div className="px-[36px] pt-[28px] pb-[34px] text-center">
-          {!user ? (
-            /* ================= LOGGED OUT DESIGN ================= */
-            <>
-              <span className="inline-block bg-[linear-gradient(135deg,#d4af37,#85581a)] text-[#000] text-[11px] font-extrabold px-[18px] py-[6px] rounded-full tracking-[1.5px] uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)] mb-4">
-                Exclusive VIP Invitation
-              </span>
-
-              <h2 className="font-serif font-extrabold text-white leading-[1.3] mb-[14px]">
-                <span className="block text-[24px] bg-[linear-gradient(90deg,#ffe28a,#d4af37,#ff9900)] bg-clip-text text-transparent tracking-[1px]">
-                  Unlock VIP Access
-                </span>
-                <span className="block text-[20px] text-[#f1f5f9] tracking-[1.5px] mt-1.5">
-                  To Precision Signals
-                </span>
-              </h2>
-
-              <p className="text-[14px] text-[#a0aec0] leading-[1.6] mb-[26px]">
-                Elevate your market execution with our institutional-grade AI
-                engine. Get lifetime access to automated precision indicators at
-                zero subscription fee.
-              </p>
-
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-3 w-full p-4 rounded-[12px] border border-[#ffd700]/40 bg-[linear-gradient(90deg,#d4af37_0%,#aa7c11_100%)] text-[#0b0e14] text-[16px] font-extrabold tracking-[1px] uppercase cursor-pointer no-underline shadow-[0_8px_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:bg-[linear-gradient(90deg,#ffe28a_0%,#c49219_100%)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,0.5)]"
-              >
-                <span>Get VIP Free Access Now</span> &rarr;
-              </Link>
-
-              <div className="mt-[18px] text-[13px] text-[#718096]">
-                Already registered?{" "}
-                <Link
-                  href="/login"
-                  onClick={() => setIsOpen(false)}
-                  className="text-[#f7d070] no-underline font-semibold hover:underline"
-                >
-                  Sign In to Dashboard
-                </Link>
-              </div>
-            </>
-          ) : success || hasDownloaded ? (
-            /* ================= SUCCESS STATE DESIGN ================= */
+          {success ? (
+            /* ================= SUCCESS STATE ================= */
             <>
               <span className="inline-block bg-[linear-gradient(135deg,#10b981,#047857)] text-white text-[11px] font-extrabold px-[18px] py-[6px] rounded-full tracking-[1.5px] uppercase shadow-[0_0_15px_rgba(16,185,129,0.35)] mb-4">
-                Order Confirmed
+                Download Ready
               </span>
 
               <h2 className="font-serif font-extrabold text-white leading-[1.3] mb-4">
                 <span className="block text-[24px] bg-[linear-gradient(90deg,#ffe28a,#d4af37,#ff9900)] bg-clip-text text-transparent tracking-[1px]">
-                  Your Order Is Confirmed!
+                  {alreadyClaimed ? "Already Claimed!" : "Your Free Copy Is Ready!"}
                 </span>
                 <span className="block text-[18px] text-[#f1f5f9] tracking-[1.5px] mt-1.5">
-                  Download Ready
+                  Download Software Package
                 </span>
               </h2>
 
               <div className="bg-white/[0.03] border border-[#d4af37]/20 rounded-[12px] p-[14px_18px] mb-[22px] text-left">
                 <p className="text-[12px] text-[#94a3b8] leading-[1.5]">
-                  You have already successfully claimed your free version. You
-                  can access your files below anytime.
+                  {alreadyClaimed
+                    ? "This email has already claimed the free version. You can access your files below at any time."
+                    : "Your details have been saved and your download link is ready."}
                 </p>
               </div>
 
@@ -194,18 +130,9 @@ export default function FreeOfferPopup({ isOpen, setIsOpen }) {
                   <span>Open Download Link</span>
                 </a>
               ) : (
-                <button
-                  onClick={handleBuyFree}
-                  disabled={processing}
-                  className="flex items-center justify-center gap-3 w-full p-4 rounded-[12px] border border-[#ffd700]/40 bg-[linear-gradient(90deg,#d4af37_0%,#aa7c11_100%)] text-[#0b0e14] text-[16px] font-extrabold tracking-[0.5px] uppercase cursor-pointer no-underline shadow-[0_8px_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:bg-[linear-gradient(90deg,#ffe28a_0%,#c49219_100%)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,0.5)]"
-                >
-                  {processing ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : (
-                    <Download className="w-5 h-5" />
-                  )}
-                  <span>Get Download Link</span>
-                </button>
+                <p className="text-[13px] text-[#94a3b8]">
+                  Contact support to receive your download link.
+                </p>
               )}
 
               <div className="mt-4 text-[12px] text-[#64748b]">
@@ -213,70 +140,92 @@ export default function FreeOfferPopup({ isOpen, setIsOpen }) {
               </div>
             </>
           ) : (
-            /* ================= LOGGED IN READY DESIGN ================= */
+            /* ================= NAME + EMAIL FORM ================= */
             <>
-              <span className="inline-block bg-[linear-gradient(135deg,#10b981,#047857)] text-white text-[11px] font-extrabold px-[18px] py-[6px] rounded-full tracking-[1.5px] uppercase shadow-[0_0_15px_rgba(16,185,129,0.35)] mb-4">
-                Verification Completed
+              <span className="inline-block bg-[linear-gradient(135deg,#d4af37,#85581a)] text-[#000] text-[11px] font-extrabold px-[18px] py-[6px] rounded-full tracking-[1.5px] uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)] mb-4">
+                Exclusive VIP Invitation
               </span>
 
-              <h2 className="font-serif font-extrabold text-white leading-[1.3] mb-[18px]">
+              <h2 className="font-serif font-extrabold text-white leading-[1.3] mb-[14px]">
                 <span className="block text-[24px] bg-[linear-gradient(90deg,#ffe28a,#d4af37,#ff9900)] bg-clip-text text-transparent tracking-[1px]">
-                  Your Free License Is Ready
+                  Unlock VIP Access
                 </span>
                 <span className="block text-[20px] text-[#f1f5f9] tracking-[1.5px] mt-1.5">
-                  Download Software Package
+                  To Precision Signals
                 </span>
               </h2>
 
-              {/* User Info Card */}
-              <div className="bg-white/[0.03] border border-[#d4af37]/20 rounded-[12px] p-[14px_18px] mb-[22px] text-left">
-                <div className="flex items-center gap-2 text-[13px] text-[#cbd5e1] mb-1.5">
-                  <span className="w-2 h-2 bg-[#10b981] rounded-full shadow-[0_0_8px_#10b981]" />
-                  <span>Verified Account:</span>
-                  <span className="text-[#f7d070] font-semibold truncate max-w-[200px]">
-                    {user.email}
-                  </span>
-                </div>
-                <p className="text-[12px] text-[#94a3b8] leading-[1.5]">
-                  Your license key has been bound to this account. Click below
-                  to access your secure Google Drive repository.
-                </p>
-              </div>
+              <p className="text-[14px] text-[#a0aec0] leading-[1.6] mb-[22px]">
+                Enter your name and email to get instant access to our
+                institutional-grade AI engine — completely free.
+              </p>
 
-              {/* Drive Download Action Button */}
-              <button
-                onClick={handleBuyFree}
-                disabled={processing}
-                className="flex items-center justify-center gap-3 w-full p-4 rounded-[12px] border border-[#ffd700]/40 bg-[linear-gradient(90deg,#d4af37_0%,#aa7c11_100%)] text-[#0b0e14] text-[16px] font-extrabold tracking-[0.5px] uppercase cursor-pointer no-underline shadow-[0_8px_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:bg-[linear-gradient(90deg,#ffe28a_0%,#c49219_100%)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,0.5)] disabled:opacity-75 disabled:cursor-not-allowed"
-              >
-                {processing ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Processing Order...</span>
-                  </>
-                ) : (
-                  <>
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>Download From Google Drive</span>
-                  </>
+              <form onSubmit={handleSubmit} className="space-y-3 text-left">
+                <div>
+                  <label
+                    htmlFor="free-name"
+                    className="mb-1.5 block text-[11px] font-bold uppercase tracking-[1.5px] text-[#f7d070]"
+                  >
+                    Full Name
+                  </label>
+                  <input
+                    id="free-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={(e) => handleChange("name", e.target.value)}
+                    placeholder="John Doe"
+                    className="w-full rounded-[12px] border border-[#d4af37]/30 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder:text-[#64748b] outline-none transition focus:border-[#d4af37]/70 focus:ring-2 focus:ring-[#d4af37]/20"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="free-email"
+                    className="mb-1.5 block text-[11px] font-bold uppercase tracking-[1.5px] text-[#f7d070]"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="free-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(e) => handleChange("email", e.target.value)}
+                    placeholder="john@example.com"
+                    className="w-full rounded-[12px] border border-[#d4af37]/30 bg-white/[0.04] px-4 py-3 text-[14px] text-white placeholder:text-[#64748b] outline-none transition focus:border-[#d4af37]/70 focus:ring-2 focus:ring-[#d4af37]/20"
+                  />
+                </div>
+
+                {error && (
+                  <p className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-[12px] font-medium text-rose-300">
+                    {error}
+                  </p>
                 )}
-              </button>
+
+                <button
+                  type="submit"
+                  disabled={processing}
+                  className="flex w-full items-center justify-center gap-3 rounded-[12px] border border-[#ffd700]/40 bg-[linear-gradient(90deg,#d4af37_0%,#aa7c11_100%)] p-4 text-[16px] font-extrabold uppercase tracking-[1px] text-[#0b0e14] shadow-[0_8px_25px_rgba(212,175,55,0.35)] transition-all duration-300 hover:bg-[linear-gradient(90deg,#ffe28a_0%,#c49219_100%)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,0.5)] disabled:cursor-not-allowed disabled:opacity-75"
+                >
+                  {processing ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>Preparing Download...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-5 w-5" />
+                      <span>Get Free Download</span>
+                    </>
+                  )}
+                </button>
+              </form>
 
               <div className="mt-4 text-[12px] text-[#64748b]">
-                Instant Secure Access &bull; Installation Guide Included
+                No account needed &bull; Instant Secure Access
               </div>
             </>
           )}

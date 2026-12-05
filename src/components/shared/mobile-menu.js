@@ -29,7 +29,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ThemeToggleButton } from "./theme-toggle-button";
-import LoginIconMobile from "./login-icon";
 
 const CHART_SUBLINKS = [
   {
@@ -193,7 +192,7 @@ export default function MobileMenu() {
             </Link>
           </div>
 
-          {/* Bottom Action Footer: Theme Toggle + Gold Login CTA */}
+          {/* Bottom Action Footer: Theme Toggle */}
           <SheetFooter className="p-4 border-t border-amber-500/25 bg-white/70 dark:bg-[#0B0B10]/90 backdrop-blur-xl">
             <div className="w-full flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -203,14 +202,9 @@ export default function MobileMenu() {
                 </span>
               </div>
 
-              <Link
-                href="/login"
-                onClick={handleLinkClick}
-                className="flex-1 max-w-[165px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 hover:from-amber-200 hover:to-yellow-400 text-black text-xs font-extrabold tracking-wide shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:shadow-[0_0_28px_rgba(251,191,36,0.7)] transition-all duration-300"
-              >
-                <LoginIconMobile className="w-4 h-4 text-black" />
-                <span>Client Login</span>
-              </Link>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-700/70 dark:text-amber-300/70">
+                No account needed
+              </span>
             </div>
           </SheetFooter>
         </SheetContent>
