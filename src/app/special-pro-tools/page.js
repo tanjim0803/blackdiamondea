@@ -60,7 +60,7 @@ const BUNDLE_TOOLS_ROW_1 = [
 ];
 
 const BUNDLE_TOOLS_ROW_2 = [
-  { name: "Smart Liquidity & OrderBlock Pro", icon: Layers },
+  { name: "Diamond Trend SR Pro", icon: Layers },
   { name: "MBS Breakout & Trend Matrix", icon: TrendingUp },
   { name: "XAUUSD Momentum Pulse Scanner", icon: Activity },
 ];
@@ -89,25 +89,27 @@ const SPECIAL_INDICATORS = [
     ],
   },
   {
-    id: "smart-liquidity-smc",
-    badge: "Smart Money AI • OrderBlock",
+    id: "diamond-trend-sr-pro",
+    badge: "Trend & Pivot • Support/Resistance",
     platform: "MT4 & MT5",
-    title: "Smart Liquidity & OrderBlock Pro",
+    title: "Diamond Trend SR Pro",
     price: 49,
     originalPrice: 79,
     images: [
       "/assets/pro-tools/indicator-2-a.webp",
       "/assets/pro-tools/indicator-2-b.webp",
       "/assets/pro-tools/indicator-2-c.webp",
+      "/assets/pro-tools/indicator-2-d.webp",
     ],
     icon: Layers,
     features: [
-      "Real-Time Institutional Order Blocks & Fair Value Gaps (FVG)",
-      "Automatic Liquidity Sweep & Stop-Hunt Detection",
-      "Clear Break of Structure (BOS) & CHoCH Labels",
-      "London & New York Killzone Session Highlights",
-      "Custom Zone Alerts & Mitigated Block Filtering",
-      "Zero Lag Chart Rendering Across Any Broker",
+      "Captures Major Trend Moves & Big Impulses",
+      "Live Trend Line & Instant Bullish / Bearish Market Bias",
+      "Double-Confirmed Entries: Yellow Warning + Green Buy / Red Sell Arrows",
+      "Closed-Candle Locked Signals with Zero Repaint",
+      "Resistance 1–3 & Support 1–3 Target & Barrier Zones",
+      "Auto Daily Pivot Point for Breakout & Rejection Clarity",
+      "Clean Glass HUD Panel with Bias, Pivot & SR Levels",
     ],
   },
   {

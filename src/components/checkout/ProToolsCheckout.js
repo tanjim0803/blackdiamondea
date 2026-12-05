@@ -54,15 +54,16 @@ const SINGLE_TOOLS = [
     ],
   },
   {
-    id: "smart-liquidity-smc",
-    name: "Smart Liquidity & OrderBlock Pro",
+    id: "diamond-trend-sr-pro",
+    name: "Diamond Trend SR Pro",
     price: 49,
     platform: "MT4 & MT5",
     points: [
-      "Real-Time Institutional Order Blocks & FVG Zones",
-      "Automatic Break of Structure (BOS) & CHoCH Labels",
-      "Killzone Session Highlights (London & New York)",
-      "Zero Lag Chart Rendering on Any Broker",
+      "Captures Major Trend Moves & Big Impulses",
+      "Live Trend Line & Instant Bullish / Bearish Market Bias",
+      "Double-Confirmed Entries with Closed-Candle Locked Signals",
+      "Resistance 1–3, Support 1–3 & Auto Daily Pivot Point",
+      "Clean Glass HUD Panel for Bias, Pivot & SR Clarity",
       "Standard Setup & Technical Bug-Fix Support",
     ],
   },
@@ -219,7 +220,7 @@ function ProToolsCheckoutContent() {
           features: [
             "Aura Trading Panel Pro Included",
             "BlackDiamond Sniper AI Indicator Included",
-            "Smart Liquidity & OrderBlock Pro Included",
+            "Diamond Trend SR Pro Included",
             "MBS Breakout & Trend Matrix Included",
             "XAUUSD Momentum Pulse Scanner Included",
             "12 Months Free Updates & Prop Ready",
@@ -236,7 +237,7 @@ function ProToolsCheckoutContent() {
           features: [
             "Aura Trading Panel Pro Included Forever",
             "BlackDiamond Sniper AI Indicator Included Forever",
-            "Smart Liquidity & OrderBlock Pro Included Forever",
+            "Diamond Trend SR Pro Included Forever",
             "MBS Breakout & Trend Matrix Included Forever",
             "XAUUSD Momentum Pulse Scanner Included Forever",
             "Lifetime Free Upgrades & 24/7 VIP Support",
@@ -812,7 +813,7 @@ function ProToolsCheckoutContent() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
-                    <span>Smart Liquidity &amp; OrderBlock Pro Included</span>
+                    <span>Diamond Trend SR Pro Included</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
@@ -888,7 +889,7 @@ function ProToolsCheckoutContent() {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Smart Liquidity &amp; OrderBlock Pro Included Forever</span>
+                      <span>Diamond Trend SR Pro Included Forever</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
