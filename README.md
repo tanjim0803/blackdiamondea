@@ -1,5 +1,7 @@
 # BlackDiamond EA
 
+> **Note:** Customer login and registration have been removed. Checkout and free downloads are now public; the free edition only asks for a name and email. The separate reseller portal still has its own login. Some authentication details below describe the older Firebase flow and are retained as historical documentation.
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.1.1-black?logo=nextdotjs)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2.3-087ea4?logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)

@@ -130,7 +130,7 @@ function ResetPasswordForm() {
                 <span>{message}</span>
               </div>
               <Link
-                href="/login"
+                href="/reseller"
                 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 hover:underline"
               >
                 <span>Proceed to Sign In</span>
@@ -235,7 +235,7 @@ function ResetPasswordForm() {
         {/* Bottom Navigation Footer */}
         <div className="px-7 py-4 border-t border-amber-500/20 bg-amber-500/5 dark:bg-[#08080C]/90 flex items-center justify-between text-xs sm:text-sm">
           <Link
-            href="/login"
+            href="/reseller"
             className="inline-flex items-center gap-1 font-semibold text-zinc-600 hover:text-amber-600 dark:text-zinc-400 dark:hover:text-amber-300 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ function ResetPasswordForm() {
           </Link>
 
           <Link
-            href="/change-password"
+            href="/reseller"
             className="font-bold text-amber-700 hover:text-amber-600 dark:text-amber-300 dark:hover:text-amber-200 underline-offset-4 hover:underline"
           >
             Request New Link
