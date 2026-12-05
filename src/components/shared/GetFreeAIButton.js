@@ -7,6 +7,13 @@ import FreeOfferPopup from "../popup/FreeOfferPopup";
 export default function GetFreeAIButton() {
   const [isFreePopupOpen, setIsFreePopupOpen] = useState(false);
 
+  const handleOpenFreePopup = () => {
+    setIsFreePopupOpen(true);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("open-free-offer-popup"));
+    }
+  };
+
   return (
     <>
       <div className="relative w-full">
@@ -20,7 +27,7 @@ export default function GetFreeAIButton() {
         {/* External Speech Bubble ("Get Free AI") */}
         <button
           type="button"
-          onClick={() => setIsFreePopupOpen(true)}
+          onClick={handleOpenFreePopup}
           aria-label="Get Free AI"
           className="bd-free-ai-bubble-wrap group relative mr-2.5 hidden lg:flex items-center transition-transform duration-300 hover:-translate-x-0.5 cursor-pointer"
         >
@@ -46,7 +53,7 @@ export default function GetFreeAIButton() {
         {/* Glass Circle Button: White/Black Glass by default, Blue/Gold on Hover */}
         <button
           type="button"
-          onClick={() => setIsFreePopupOpen(true)}
+          onClick={handleOpenFreePopup}
           aria-label="Get Free AI"
           title="Get Free AI"
           className="
