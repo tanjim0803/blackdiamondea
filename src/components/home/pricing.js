@@ -14,7 +14,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Sparkles,
   Crown,
   ShoppingCart,
   ShieldCheck,
@@ -79,6 +78,7 @@ export default function Pricing() {
 
   const ultraFeatures = [
     "Unlimited Licence (For Unlimited USER)",
+    "Trade on Gold (XAUUSD) & Any Pair",
     "40 Special Indicator",
     "inside code more upgraded, Powerful more ELEGANT",
     "SPECIALLY for any types of Live & Prop/FTMO CHALLENGE or other account",
@@ -158,53 +158,33 @@ export default function Pricing() {
       />
 
       <div className="container relative z-10 mx-auto px-4 space-y-7 lg:space-y-8">
-        {/* Compact Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_18px_rgba(245,158,11,0.18)]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
-              Limited Time 30% Launch Offer
-            </span>
-          </div>
-
+        {/* Clean Section Header */}
+        <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             Get Our{" "}
             <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
-              Special System Now
+              Special System
             </span>
           </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-medium">
-            Choose your institutional trading license — instant delivery with lifetime support.
-          </p>
         </div>
 
         {/* 3 Luxury Pricing Cards Grid */}
         <div className="grid gap-6 md:grid-cols-3 mx-auto max-w-6xl pt-5 items-stretch">
-          
           {/* CARD 1: ESSENTIAL */}
           <div className="group relative flex flex-col rounded-3xl p-[1px] bg-gradient-to-b from-amber-500/45 via-amber-400/20 to-amber-500/45 dark:from-amber-500/40 dark:via-zinc-800/70 dark:to-amber-500/30 hover:from-amber-400 hover:to-yellow-500 shadow-lg hover:shadow-[0_0_40px_rgba(245,158,11,0.25)] hover:-translate-y-1 transition-all duration-300">
             <Card className="flex flex-col h-full rounded-3xl border-0 bg-white/95 dark:bg-[#0A0A0F]/95 backdrop-blur-2xl relative overflow-hidden">
-              {/* Top-Left Red Corner Badge Inside Card */}
-              <span className="absolute top-0 left-0 px-3.5 py-1 rounded-br-2xl bg-gradient-to-r from-red-600 to-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md z-10">
-                30% OFF
-              </span>
-
-              <CardHeader className="text-center pb-2 pt-8">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                  Starter Live Edition
-                </p>
-                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white mt-0.5">
-                  BlackDiamond Essential
-                </CardTitle>
-                <div className="my-2.5 flex items-baseline justify-center gap-2.5 font-mono">
-                  <span className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-amber-300">
-                    $312
-                  </span>
-                  <span className="text-sm font-semibold text-zinc-400 line-through decoration-rose-500">
-                    $410
+              <CardHeader className="text-center pb-3 pt-7 space-y-1">
+                <div className="font-mono">
+                  <span className="text-4xl font-black text-zinc-900 dark:text-amber-300 tracking-tight">
+                    $299
                   </span>
                 </div>
+                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white">
+                  BlackDiamond Essential
+                </CardTitle>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400/90">
+                  Starter Live Edition
+                </p>
               </CardHeader>
 
               {/* Clean Gold Divider Line */}
@@ -212,7 +192,7 @@ export default function Pricing() {
                 <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-500/45 to-transparent" />
               </div>
 
-              <CardContent className="space-y-3 grow px-5 pt-2.5">
+              <CardContent className="space-y-3 grow px-5 pt-3">
                 <ul className="space-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                   {(essentialExpanded
                     ? essentialFeatures
@@ -262,33 +242,25 @@ export default function Pricing() {
 
           {/* CARD 2: DUO (MOST POPULAR HIGHLIGHTED) */}
           <div className="group relative flex flex-col rounded-3xl p-[2px] bg-gradient-to-b from-amber-200 via-amber-500 to-yellow-600 shadow-[0_0_40px_rgba(245,158,11,0.32)] hover:shadow-[0_0_60px_rgba(251,191,36,0.55)] hover:-translate-y-1.5 transition-all duration-300">
-            {/* Larger, Eye-Catching Most Popular Floating Badge */}
+            {/* Floating Most Popular Badge */}
             <span className="absolute -top-4.5 inset-x-0 mx-auto w-fit px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-black text-xs sm:text-sm font-black uppercase tracking-wider shadow-[0_0_25px_rgba(251,191,36,0.85)] ring-2 ring-amber-200/70 flex items-center gap-1.5 z-20">
               <Crown className="w-4 h-4 text-black" />
               Most Popular
             </span>
 
             <Card className="flex flex-col h-full rounded-[22px] border-0 bg-gradient-to-b from-amber-50/95 via-white to-white dark:from-[#191307] dark:via-[#0D0B08] dark:to-[#08080B] backdrop-blur-2xl relative overflow-hidden">
-              {/* Top-Left Red Corner Badge Inside Card */}
-              <span className="absolute top-0 left-0 px-3.5 py-1 rounded-br-2xl bg-gradient-to-r from-red-600 to-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md z-10">
-                30% OFF
-              </span>
-
-              <CardHeader className="text-center pb-2 pt-9">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300">
-                  Live &amp; Prop / FTMO Edition
-                </p>
-                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white mt-0.5">
-                  BlackDiamond Duo
-                </CardTitle>
-                <div className="my-2.5 flex items-baseline justify-center gap-2.5 font-mono">
-                  <span className="text-4xl font-black bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
-                    $730
-                  </span>
-                  <span className="text-sm font-semibold text-zinc-400 line-through decoration-rose-500">
-                    $949
+              <CardHeader className="text-center pb-3 pt-8 space-y-1">
+                <div className="font-mono">
+                  <span className="text-4xl font-black bg-gradient-to-r from-amber-600 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent tracking-tight">
+                    $699
                   </span>
                 </div>
+                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white">
+                  BlackDiamond Duo
+                </CardTitle>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-300/90">
+                  Live &amp; Prop / FTMO Edition
+                </p>
               </CardHeader>
 
               {/* Clean Glowing Gold Divider Line */}
@@ -296,7 +268,7 @@ export default function Pricing() {
                 <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-amber-400/75 to-transparent" />
               </div>
 
-              <CardContent className="space-y-3 grow px-5 pt-2.5">
+              <CardContent className="space-y-3 grow px-5 pt-3">
                 <ul className="space-y-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
                   {(duoExpanded ? duoFeatures : duoFeatures.slice(0, 5)).map(
                     (item, index) => (
@@ -343,26 +315,18 @@ export default function Pricing() {
           {/* CARD 3: ULTRA */}
           <div className="group relative flex flex-col rounded-3xl p-[1px] bg-gradient-to-b from-amber-500/45 via-amber-400/20 to-amber-500/45 dark:from-amber-500/40 dark:via-zinc-800/70 dark:to-amber-500/30 hover:from-amber-400 hover:to-yellow-500 shadow-lg hover:shadow-[0_0_40px_rgba(245,158,11,0.25)] hover:-translate-y-1 transition-all duration-300">
             <Card className="flex flex-col h-full rounded-3xl border-0 bg-white/95 dark:bg-[#0A0A0F]/95 backdrop-blur-2xl relative overflow-hidden">
-              {/* Top-Left Red Corner Badge Inside Card */}
-              <span className="absolute top-0 left-0 px-3.5 py-1 rounded-br-2xl bg-gradient-to-r from-red-600 to-rose-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-md z-10">
-                30% OFF
-              </span>
-
-              <CardHeader className="text-center pb-2 pt-8">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                  Unlimited Institutional VIP
-                </p>
-                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white mt-0.5">
-                  BlackDiamond Ultra
-                </CardTitle>
-                <div className="my-2.5 flex items-baseline justify-center gap-2.5 font-mono">
-                  <span className="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-amber-300">
+              <CardHeader className="text-center pb-3 pt-7 space-y-1">
+                <div className="font-mono">
+                  <span className="text-4xl font-black text-zinc-900 dark:text-amber-300 tracking-tight">
                     $2,499
                   </span>
-                  <span className="text-sm font-semibold text-zinc-400 line-through decoration-rose-500">
-                    $3,250
-                  </span>
                 </div>
+                <CardTitle className="text-xl font-extrabold text-zinc-900 dark:text-white">
+                  BlackDiamond Ultra
+                </CardTitle>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400/90">
+                  Unlimited Institutional VIP
+                </p>
               </CardHeader>
 
               {/* Clean Gold Divider Line */}
@@ -370,7 +334,7 @@ export default function Pricing() {
                 <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-amber-500/45 to-transparent" />
               </div>
 
-              <CardContent className="space-y-3 grow px-5 pt-2.5">
+              <CardContent className="space-y-3 grow px-5 pt-3">
                 <ul className="space-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                   {(ultraExpanded
                     ? ultraFeatures
