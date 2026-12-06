@@ -88,7 +88,6 @@ export default function OurPartners() {
     >
       {/* Dual Theme Overlay with Compact Padding */}
       <div className="relative w-full bg-[#FAF7F0]/92 dark:bg-[#050507]/90 backdrop-blur-sm py-8 md:py-10 lg:py-12 transition-colors duration-300">
-        
         {/* Subtle Cyber Grid */}
         <div
           className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-35"
@@ -109,16 +108,8 @@ export default function OurPartners() {
         />
 
         <div className="container relative z-10 mx-auto px-4 space-y-6 lg:space-y-8">
-          
-          {/* Compact Section Header */}
-          <div className="max-w-3xl mx-auto text-center space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_18px_rgba(245,158,11,0.18)]">
-              <Handshake className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
-                ECN &amp; Low-Spread Liquidity Partners
-              </span>
-            </div>
-
+          {/* Clean Header: Our Partners on Top, Pill Box Below */}
+          <div className="max-w-3xl mx-auto text-center space-y-2.5">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
               Our{" "}
               <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
@@ -126,9 +117,12 @@ export default function OurPartners() {
               </span>
             </h2>
 
-            <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-medium">
-              Recommended Tier-1 regulated brokers optimized for ultra-fast BlackDiamond EA execution.
-            </p>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_18px_rgba(245,158,11,0.18)]">
+              <Handshake className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
+                ECN &amp; Low-Spread Liquidity Partners
+              </span>
+            </div>
           </div>
 
           {/* Uniform 4x2 Luxury Partner Cards Grid */}
@@ -142,7 +136,6 @@ export default function OurPartners() {
                 className="group relative rounded-2xl p-[1px] bg-gradient-to-b from-amber-500/45 via-amber-400/20 to-amber-500/45 dark:from-amber-500/40 dark:via-zinc-800/70 dark:to-amber-500/30 hover:from-amber-400 hover:to-yellow-500 shadow-md hover:shadow-[0_0_30px_rgba(245,158,11,0.28)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="h-24 sm:h-28 rounded-2xl bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-xl px-4 py-3 flex flex-col items-center justify-center relative overflow-hidden transition-colors duration-300">
-                  
                   {/* Top-Right Subtle Arrow */}
                   <ArrowUpRight className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all absolute top-2.5 right-2.5" />
 
@@ -162,7 +155,6 @@ export default function OurPartners() {
               </Link>
             ))}
           </div>
-
         </div>
 
         {/* Bottom Subtle Gold Border */}
