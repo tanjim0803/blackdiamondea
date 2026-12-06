@@ -550,7 +550,7 @@ Use this file and the code as the source of truth.
 
 ### Other verified cautions
 
-- **Uncommitted work exists (intentional — do not revert):** `src/components/popup/FreeOfferPopupGlobal.js` is rewritten (the build fix above); `src/app/special-pro-tools/page.js` switches the five trading-panel slides from `.gif` to `.mp4` with `<video autoPlay muted loop playsInline preload="metadata">` in both the slider and the lightbox; `public/assets/pro-tools/trading-panel-{1..5}.mp4` are new untracked files (≈1–3 MB each). The original `.gif` files remain on disk and tracked. Treat all of this as user work and commit it together.
+- **Oversized GIFs were purged (history rewrite):** `src/app/special-pro-tools/page.js` now uses `public/assets/pro-tools/trading-panel-{1..5}.mp4` (≈1–3 MB each) with `<video autoPlay muted loop playsInline preload="metadata">` in both the slider and the lightbox, replacing five ~7–21 MB `.gif` files. Those GIFs were removed from the working tree and then rewritten out of Git history (repository pack dropped from ~91 MB to ~23 MB). Do not re-add them; keep animated demos as compressed MP4/WebM.
 - **API security:** `/api/orders` and `/api/users` are unauthenticated and expose PII and full order lists.
 - **Free link is public:** the Google Drive URL is returned to any requester and is not access-controlled.
 - **Payment details are hard-coded:** wallet addresses, PayPal email, and references live in checkout components.
