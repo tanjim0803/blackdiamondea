@@ -35,11 +35,11 @@ const TRADING_PANEL = {
   price: 59,
   originalPrice: 99,
   images: [
-    "/assets/pro-tools/trading-panel-1.gif",
-    "/assets/pro-tools/trading-panel-2.gif",
-    "/assets/pro-tools/trading-panel-3.gif",
-    "/assets/pro-tools/trading-panel-4.gif",
-    "/assets/pro-tools/trading-panel-5.gif",
+    "/assets/pro-tools/trading-panel-1.mp4",
+    "/assets/pro-tools/trading-panel-2.mp4",
+    "/assets/pro-tools/trading-panel-3.mp4",
+    "/assets/pro-tools/trading-panel-4.mp4",
+    "/assets/pro-tools/trading-panel-5.mp4",
     "/assets/pro-tools/trading-panel-6.webp",
   ],
   icon: SlidersHorizontal,
@@ -225,6 +225,7 @@ function ProductImageSlider({
   };
 
   const currentSrc = images[currentIndex];
+  const isVideo = /\.(mp4|webm)$/i.test(currentSrc);
   const hasError = !!errorMap[currentIndex];
 
   return (
@@ -238,15 +239,32 @@ function ProductImageSlider({
       } rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 dark:from-zinc-900/90 dark:via-[#12100B]/90 dark:to-zinc-950/90 border border-sky-200/80 group-hover:border-sky-400 dark:border-amber-500/30 dark:group-hover:border-amber-400/70 shadow-md transition-all duration-300 cursor-zoom-in select-none`}
     >
       {!hasError ? (
-        <img
-          key={currentSrc}
-          src={currentSrc}
-          alt={`${alt} - Slide ${currentIndex + 1}`}
-          onError={() =>
-            setErrorMap((prev) => ({ ...prev, [currentIndex]: true }))
-          }
-          className="w-full h-full object-cover transition-all duration-700 ease-out hover:scale-105"
-        />
+        isVideo ? (
+          <video
+            key={currentSrc}
+            src={currentSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${alt} - Slide ${currentIndex + 1}`}
+            onError={() =>
+              setErrorMap((prev) => ({ ...prev, [currentIndex]: true }))
+            }
+            className="w-full h-full object-cover transition-all duration-700 ease-out hover:scale-105"
+          />
+        ) : (
+          <img
+            key={currentSrc}
+            src={currentSrc}
+            alt={`${alt} - Slide ${currentIndex + 1}`}
+            onError={() =>
+              setErrorMap((prev) => ({ ...prev, [currentIndex]: true }))
+            }
+            className="w-full h-full object-cover transition-all duration-700 ease-out hover:scale-105"
+          />
+        )
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
           <div
@@ -628,12 +646,25 @@ export default function SpecialProToolsPage() {
             </div>
 
             <div className="relative w-full h-[55vh] sm:h-[70vh] bg-slate-950 flex items-center justify-center select-none">
-              <img
-                key={lightbox.images[lightbox.index]}
-                src={lightbox.images[lightbox.index]}
-                alt={`${lightbox.title} - ${lightbox.index + 1}`}
-                className="max-w-full max-h-full object-contain"
-              />
+              {/\.(mp4|webm)$/i.test(lightbox.images[lightbox.index]) ? (
+                <video
+                  key={lightbox.images[lightbox.index]}
+                  src={lightbox.images[lightbox.index]}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  className="max-w-full max-h-full object-contain"
+                />
+              ) : (
+                <img
+                  key={lightbox.images[lightbox.index]}
+                  src={lightbox.images[lightbox.index]}
+                  alt={`${lightbox.title} - ${lightbox.index + 1}`}
+                  className="max-w-full max-h-full object-contain"
+                />
+              )}
 
               {lightbox.images.length > 1 && (
                 <>
