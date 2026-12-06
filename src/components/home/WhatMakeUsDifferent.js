@@ -66,7 +66,6 @@ export default function WhatMakeUsDifferent() {
     >
       {/* Compact Vertical Padding */}
       <div className="relative w-full bg-[#FAF7F0]/92 dark:bg-[#050507]/88 backdrop-blur-sm py-8 md:py-10 lg:py-12 transition-colors duration-300">
-        
         {/* Subtle Cyber Grid */}
         <div
           className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-35"
@@ -86,10 +85,9 @@ export default function WhatMakeUsDifferent() {
           }}
         />
 
-        <div className="container relative z-10 mx-auto px-4 space-y-7 lg:space-y-9">
-          
-          {/* Compact Section Header */}
-          <div className="max-w-3xl mx-auto text-center space-y-2.5">
+        <div className="container relative z-10 mx-auto px-4 space-y-6 lg:space-y-8">
+          {/* Clean Section Header */}
+          <div className="max-w-3xl mx-auto text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.18)]">
               <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />
               <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
@@ -103,11 +101,6 @@ export default function WhatMakeUsDifferent() {
                 Different
               </span>
             </h2>
-
-            <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-medium leading-relaxed">
-              Make stable and consistent profits with our collection of the most
-              up-to-date AI enabled Forex Trading Tools.
-            </p>
           </div>
 
           {/* 6 Compact Luxury Feature Cards Grid */}
@@ -118,7 +111,6 @@ export default function WhatMakeUsDifferent() {
                 className="group relative rounded-2xl p-[1px] bg-gradient-to-b from-amber-500/45 via-amber-400/20 to-amber-500/45 dark:from-amber-500/40 dark:via-zinc-800/60 dark:to-amber-500/30 hover:from-amber-400 hover:to-yellow-500 shadow-md hover:shadow-[0_0_35px_rgba(245,158,11,0.28)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="h-full rounded-2xl bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-xl px-4 py-6 flex flex-col items-center text-center space-y-3 transition-colors duration-300">
-                  
                   {/* Gold Medal Icon Container */}
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-600 p-3 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.35)] group-hover:scale-105 transition-all duration-300">
                     <Image
@@ -139,12 +131,10 @@ export default function WhatMakeUsDifferent() {
                   <p className="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     {item.description}
                   </p>
-
                 </div>
               </div>
             ))}
           </div>
-
         </div>
 
         {/* Bottom Subtle Gold Border */}
