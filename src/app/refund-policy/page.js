@@ -4,7 +4,6 @@ import React, { useState, useRef } from "react";
 import {
   Plus,
   Minus,
-  ShieldCheck,
   Sparkles,
   ChevronsUpDown,
 } from "lucide-react";
@@ -394,23 +393,6 @@ export default function RefundPolicy() {
               Policy
             </span>
           </h1>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              Effective Date:{" "}
-              <strong className="text-zinc-900 dark:text-amber-300">
-                August 4, 2026
-              </strong>
-            </span>
-            <span>•</span>
-            <span>
-              Last Updated:{" "}
-              <strong className="text-zinc-900 dark:text-amber-300">
-                August 4, 2026
-              </strong>
-            </span>
-          </div>
         </div>
 
         {/* Intro Summary Card */}
