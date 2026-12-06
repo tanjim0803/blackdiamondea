@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Check,
-  Sparkles,
   Crown,
   ArrowRight,
   ShieldCheck,
@@ -16,12 +15,11 @@ const plans = [
   {
     name: "BlackDiamond Essential",
     subtitle: "For Individual Live Traders",
-    price: 312,
-    previous_price: 410,
-    price_off: 30,
+    price: 299,
     popular: false,
     features: [
       "Unlimited Licence (For 1 User)",
+      "Trade Only EURUSD & GBPUSD Pairs",
       "5 Special Indicator",
       "Inside code more powerful",
       "Specially use for Live Account",
@@ -40,12 +38,11 @@ const plans = [
   {
     name: "BlackDiamond Duo",
     subtitle: "Best for Prop Firms & FTMO",
-    price: 730,
-    previous_price: 949,
-    price_off: 30,
+    price: 699,
     popular: true,
     features: [
       "Unlimited Licence (For 3 User)",
+      "Trade 5 Major Pairs (EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD — Excludes Gold)",
       "20 Special Indicator",
       "Inside code more upgraded & Powerful",
       "Specially for Live & Prop/FTMO CHALLENGE",
@@ -69,11 +66,10 @@ const plans = [
     name: "BlackDiamond Ultra",
     subtitle: "Institutional & Multi-Account Desk",
     price: 2499,
-    previous_price: 3250,
-    price_off: 30,
     popular: false,
     features: [
       "Unlimited Licence (For Unlimited USER)",
+      "Trade on Gold (XAUUSD) & All Any Pairs",
       "40 Special Indicator",
       "Inside code more upgraded, Powerful more ELEGANT",
       "Specially for any types of Live & Prop/FTMO CHALLENGE or other account",
@@ -82,7 +78,7 @@ const plans = [
       "7 special set file with low-risk settings",
       "Special set file for Day, swing, scalping, Long Trader",
       "Special Set File for LONG & SHORT Trade",
-      "Special secnce for activated trade",
+      "special secnce for activated trade",
       "95% trading ACCURACY mostly",
       "Market tracker enable fully",
       "Every time change open trading POSITION",
@@ -94,6 +90,139 @@ const plans = [
     ],
   },
 ];
+
+function SubtleForexChartBg() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-45 dark:opacity-55">
+      <style jsx>{`
+        @keyframes forexWaveDrift {
+          0% {
+            transform: translate3d(0, 0, 0) scaleY(1);
+          }
+          50% {
+            transform: translate3d(-24px, -14px, 0) scaleY(1.06);
+          }
+          100% {
+            transform: translate3d(0, 0, 0) scaleY(1);
+          }
+        }
+        @keyframes forexWaveSecondary {
+          0% {
+            transform: translate3d(0, 0, 0) scaleY(1);
+          }
+          50% {
+            transform: translate3d(20px, 12px, 0) scaleY(0.95);
+          }
+          100% {
+            transform: translate3d(0, 0, 0) scaleY(1);
+          }
+        }
+        @keyframes candleFloat {
+          0%,
+          100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
+        }
+        .forex-wave-main {
+          animation: forexWaveDrift 9s ease-in-out infinite;
+          transform-origin: center;
+        }
+        .forex-wave-sub {
+          animation: forexWaveSecondary 12s ease-in-out infinite;
+          transform-origin: center;
+        }
+        .forex-candle-float {
+          animation: candleFloat 6s ease-in-out infinite;
+        }
+      `}</style>
+
+      <svg
+        viewBox="0 0 1440 700"
+        preserveAspectRatio="none"
+        className="w-full h-full"
+      >
+        <defs>
+          <linearGradient id="forexGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#d97706" stopOpacity="0.05" />
+            <stop offset="35%" stopColor="#f59e0b" stopOpacity="0.32" />
+            <stop offset="70%" stopColor="#fbbf24" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0.05" />
+          </linearGradient>
+
+          <linearGradient id="forexAreaFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
+          </linearGradient>
+
+          <linearGradient id="forexCyanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#d97706" stopOpacity="0.02" />
+            <stop offset="50%" stopColor="#eab308" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
+
+        {/* Subtle Horizontal Price Levels */}
+        <g stroke="#d97706" strokeOpacity="0.08" strokeDasharray="6 8">
+          <line x1="0" y1="160" x2="1440" y2="160" />
+          <line x1="0" y1="310" x2="1440" y2="310" />
+          <line x1="0" y1="460" x2="1440" y2="460" />
+          <line x1="0" y1="590" x2="1440" y2="590" />
+        </g>
+
+        {/* Subtle Background Candles */}
+        <g className="forex-candle-float" opacity="0.22">
+          <line x1="180" y1="360" x2="180" y2="470" stroke="#f59e0b" strokeWidth="1.5" />
+          <rect x="174" y="390" width="12" height="45" rx="2" fill="#f59e0b" />
+
+          <line x1="360" y1="260" x2="360" y2="395" stroke="#eab308" strokeWidth="1.5" />
+          <rect x="354" y="290" width="12" height="65" rx="2" fill="#eab308" />
+
+          <line x1="590" y1="310" x2="590" y2="440" stroke="#f59e0b" strokeWidth="1.5" />
+          <rect x="584" y="340" width="12" height="55" rx="2" fill="#f59e0b" />
+
+          <line x1="840" y1="210" x2="840" y2="350" stroke="#fbbf24" strokeWidth="1.5" />
+          <rect x="834" y="240" width="12" height="70" rx="2" fill="#fbbf24" />
+
+          <line x1="1090" y1="280" x2="1090" y2="420" stroke="#f59e0b" strokeWidth="1.5" />
+          <rect x="1084" y="310" width="12" height="60" rx="2" fill="#f59e0b" />
+
+          <line x1="1290" y1="190" x2="1290" y2="330" stroke="#fbbf24" strokeWidth="1.5" />
+          <rect x="1284" y="220" width="12" height="68" rx="2" fill="#fbbf24" />
+        </g>
+
+        {/* Secondary Moving Trend Line */}
+        <path
+          className="forex-wave-sub"
+          d="M-40 430 Q 180 310, 360 390 T 760 320 T 1160 380 T 1480 260"
+          fill="none"
+          stroke="url(#forexCyanLine)"
+          strokeWidth="2"
+        />
+
+        {/* Primary Up & Down Forex Price Curve + Soft Gradient Fill */}
+        <g className="forex-wave-main">
+          <path
+            d="M-40 480 L 140 370 L 300 435 L 470 250 L 640 355 L 820 195 L 990 310 L 1170 175 L 1340 275 L 1480 185 L 1480 700 L -40 700 Z"
+            fill="url(#forexAreaFill)"
+          />
+          <path
+            d="M-40 480 L 140 370 L 300 435 L 470 250 L 640 355 L 820 195 L 990 310 L 1170 175 L 1340 275 L 1480 185"
+            fill="none"
+            stroke="url(#forexGoldLine)"
+            strokeWidth="2.5"
+          />
+          {/* Subtle Price Nodes */}
+          <circle cx="470" cy="250" r="3.5" fill="#fbbf24" fillOpacity="0.45" />
+          <circle cx="820" cy="195" r="4" fill="#fbbf24" fillOpacity="0.5" />
+          <circle cx="1170" cy="175" r="4" fill="#fbbf24" fillOpacity="0.5" />
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 function PricingCard({ plan }) {
   const cardRef = useRef(null);
@@ -125,11 +254,6 @@ function PricingCard({ plan }) {
         </div>
       )}
 
-      {/* Discount Pill Badge */}
-      <div className="absolute -top-3.5 right-5 z-20 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold tracking-wide shadow-md">
-        {plan.price_off}% OFF
-      </div>
-
       <div className="relative flex flex-col h-full rounded-3xl bg-white/95 dark:bg-[#0B0B10]/95 backdrop-blur-2xl p-6 sm:p-7 overflow-hidden transition-colors duration-300">
         {/* Interactive Card Hover Reflection */}
         <div
@@ -140,27 +264,23 @@ function PricingCard({ plan }) {
           }}
         />
 
-        {/* Plan Header */}
-        <div className="relative z-10 text-center space-y-2 pt-2">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
-            {plan.subtitle}
-          </p>
+        {/* Plan Header: Price First -> Name -> Subtitle -> Payment Line */}
+        <div className="relative z-10 text-center space-y-1.5 pt-2">
+          <div className="py-1.5">
+            <span className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-zinc-900 dark:text-amber-300">
+              ${plan.price}
+            </span>
+          </div>
 
           <h3 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
             {plan.name}
           </h3>
 
-          {/* Price Display */}
-          <div className="py-3 flex items-baseline justify-center gap-2.5">
-            <span className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
-              ${plan.price}
-            </span>
-            <span className="text-base sm:text-lg font-mono font-semibold text-zinc-400 line-through decoration-rose-500 decoration-2">
-              ${plan.previous_price}
-            </span>
-          </div>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
+            {plan.subtitle}
+          </p>
 
-          <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+          <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 pt-0.5">
             One-Time Payment • Lifetime License
           </p>
 
@@ -234,6 +354,9 @@ export default function Pricing() {
         }}
       />
 
+      {/* Subtle Up & Down Animated Forex Chart Background */}
+      <SubtleForexChartBg />
+
       {/* Interactive Cursor Spotlight */}
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
@@ -244,26 +367,14 @@ export default function Pricing() {
       />
 
       <div className="container relative z-10 mx-auto px-4 space-y-10 lg:space-y-12">
-        {/* Header Section */}
+        {/* Clean Header Section */}
         <div className="max-w-3xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/10 border border-amber-500/40 shadow-[0_0_18px_rgba(245,158,11,0.18)]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-amber-900 dark:text-amber-300">
-              Limited-Time 30% Institutional Discount
-            </span>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             Choose Your{" "}
             <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 dark:from-amber-200 dark:via-amber-400 dark:to-yellow-500 bg-clip-text text-transparent">
               Special System Plan
             </span>
           </h1>
-
-          <p className="text-xs sm:text-sm md:text-base text-zinc-700 dark:text-zinc-300 font-medium">
-            Unlock BlackDiamond Special EA with lifetime updates,
-            low-drawdown preset files, and 24/7 VIP support.
-          </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
