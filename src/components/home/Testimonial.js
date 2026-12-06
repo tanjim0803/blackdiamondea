@@ -204,7 +204,7 @@ export default function Testimonial() {
           </h2>
 
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-medium">
-            Real screenshots and verified profit results shared by our global community.
+           
           </p>
         </div>
 
